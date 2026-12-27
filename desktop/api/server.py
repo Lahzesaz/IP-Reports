@@ -7,6 +7,7 @@ from threading import Lock
 
 from desktop.api.assets import load_assets
 from desktop.engine.analysis import analyze
+from desktop.engine.comparison import compare_reports
 from desktop.engine.ping import ping
 from desktop.engine.targets import validate_sample
 
@@ -58,7 +59,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def valid_session(self) -> bool:
         token = self.headers.get("X-Session", "")
         return (
-            self.path in ("/sample", "/analysis")
+            self.path in ("/sample", "/analysis", "/compare")
             and self.headers.get("Host") == self.server.host
             and self.headers.get("Origin") == self.server.origin
             and token.isascii()
@@ -73,15 +74,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if not length.isdecimal() or "Transfer-Encoding" in self.headers:
             self.send(400)
             return
-        limit = 512 * 1024 if self.path == "/analysis" else 1024
-        if len(length) > 6 or int(length) > limit:
+        limit = 1024 if self.path == "/sample" else 1024 * 1024
+        if len(length) > 7 or int(length) > limit:
             self.send(413)
             return
-        if self.path == "/analysis":
+        if self.path in ("/analysis", "/compare"):
             try:
-                rows = json.loads(self.rfile.read(int(length)))
-                results = analyze(rows)
-            except (ValueError, TypeError, RecursionError):
+                data = json.loads(self.rfile.read(int(length)))
+                results = analyze(data) if self.path == "/analysis" else compare_reports(data)
+            except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
                 self.send(400)
             else:
                 self.send(200, json.dumps(results).encode(), "application/json")

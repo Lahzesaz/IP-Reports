@@ -39,6 +39,13 @@ The root entry stays at the same path for local files and project hosting. Both 
 | [tests](../tests) | Repeatable checks using synthetic data |
 | [docs](.) | Product status, measurements and source map |
 
+## History and comparison
+
+- [web/services/history.js](../web/services/history.js) stores snapshots in IndexedDB and pairs visible observations.
+- [web/pages/history.js](../web/pages/history.js) and [web/styles/history.css](../web/styles/history.css) provide report selection, resume and comparison views.
+- [desktop/engine/comparison.py](../desktop/engine/comparison.py) validates local run compatibility and computes changes. The desktop directory contains the local runtime launched on Windows. The same browser interface serves both runtime modes.
+- Run `node tests/history.cjs` and the Python suite to check matching and compatibility.
+
 ## Change workflow
 
 1. Locate the feature ID in the [product map](product-map.md). Update its status and file links when work moves.

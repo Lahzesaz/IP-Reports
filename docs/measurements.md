@@ -37,3 +37,7 @@ Example: 0% loss, 80 ms median, 5 ms jitter and two successful TCP attempts out 
 ## Dashboard scope
 
 Counts follow current filters. A destination is a normalized target name or IPv4 fallback. One eligible reply in the displayed rounds takes priority over a timeout, which takes priority over unknown status. Missing, skipped, stopped and locally invalid measurements do not establish failure. Reply rate uses total valid replies divided by total packets sent. The latency histogram counts individual responding rows. The comparison chart shows the first twelve valid rows in current sort order. Missing values always sort last.
+
+## IP-06 comparison scope
+
+Select two saved reports manually. Pair normalized target, resolved IPv4 and round. Preserve unmatched rows. The local host checks phase, time order, completion, case, network name, profile, sample count, timeout and schedule. A missing pair blocks all changes. Skipped observations and missing metrics get no delta. Loss changes use percentage points. Browser-only and imported reports lack trusted execution settings, so they show raw comparisons only. Restored sessions are excluded from deltas. Route, device and public source identity are not independently verified.

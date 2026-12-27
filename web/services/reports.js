@@ -66,7 +66,7 @@ async function importReport(event) {
       alert(words.analysisError);
     }
   }
-  showReport(rows, web);
+  showReport(rows, web, { name: file.name });
 }
 function exportReport() {
   const pingReport =

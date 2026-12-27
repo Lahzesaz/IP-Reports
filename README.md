@@ -24,3 +24,9 @@ Pause finishes the outstanding sample. Stop excludes unfinished samples. Refresh
 From the repository root, run `.venv\Scripts\python.exe -m desktop.main --no-browser` to skip automatic browser launch. Restart the host after editing web assets. The Windows runtime uses the standard library only. See [desktop/requirements.txt](desktop/requirements.txt).
 
 Run `.venv\Scripts\python.exe -m unittest discover -s tests -v` for the Python host and loopback tests. Node.js is optional for browser code tests including `node tests/run.cjs`. The app itself does not require Node.js.
+
+## History and comparison
+
+Save report stores the full result in IndexedDB for the current browser and origin. Paused runs have a separate Save and exit action. Reopening a checkpoint requires manual resume. Keep a separate export before clearing site data.
+
+Save a Baseline and then an After change run with matching settings. Select both in History. The local Python host calculates eligible changes. Imported reports and browser measurements support side-by-side viewing only. See [comparison rules](docs/measurements.md).

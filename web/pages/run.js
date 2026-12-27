@@ -30,10 +30,10 @@ function saveCheckpoint() {
   }
 }
 
-function restoreRun() {
+function restoreRun(snapshot) {
   if (!localSession) return;
   try {
-    const saved = JSON.parse(sessionStorage.getItem(checkpointKey));
+    const saved = snapshot || JSON.parse(sessionStorage.getItem(checkpointKey));
     if (!saved) return;
     currentRun = migrateRun(saved);
     if (
@@ -44,7 +44,12 @@ function restoreRun() {
     )
       throw Error("Invalid target list");
 
-    if (!finished()) currentRun.state = "interrupted";
+    if (!finished()) {
+      currentRun.state = "interrupted";
+      currentRun.resumed = true;
+    }
+    get("overview").hidden = true;
+    nav.hidden = true;
     get("targets").value = currentRun.targets
       .map((item) => item.target)
       .join("\n");
@@ -61,6 +66,7 @@ function restoreRun() {
     setPingOnly();
     updateReview();
     openRun();
+    saveCheckpoint();
   } catch {
     currentRun = null;
   }
@@ -134,6 +140,7 @@ function renderRun(updateRows = true) {
     (sent && !finished()
       ? Math.ceil(remaining / 1000) + " " + words.seconds
       : "—");
+  get("savePaused").hidden = finished() || running || sampling;
   get("pauseRun").hidden = finished();
   get("pauseRun").disabled = !running && sampling;
   get("pauseRun").textContent = running ? words.pauseRun : words.resumeRun;
@@ -254,6 +261,7 @@ function bindRun() {
     if (!localSession || plan.errors.length || get("beginRun").hidden) return;
     const input = readPlan();
     currentRun = {
+      started: Date.now(),
       targets: plannedTargets.map((target) => {
         const info = metadata.get(target) || catalog.get(target);
         return { target, country: info?.country, provider: info?.provider };
@@ -295,6 +303,7 @@ function bindRun() {
     saveCheckpoint();
     get("execution").hidden = true;
   }
+  get("savePaused").onclick = () => openSaveDialog(true);
   get("viewRun").onclick = async () => {
     const rows = roundRows(currentRun);
     const run = currentRun;
@@ -308,7 +317,7 @@ function bindRun() {
     }
     if (currentRun !== run) return;
     leave();
-    showReport(rows);
+    showReport(rows, false, { run, name: run.caseName });
   };
   get("exitRun").onclick = () => {
     leave();

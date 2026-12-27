@@ -123,5 +123,6 @@ window.onhashchange = updateNavigation;
 bindCatalog();
 bindPlanner();
 bindRun();
+bindHistory();
 showStart();
 restoreRun();

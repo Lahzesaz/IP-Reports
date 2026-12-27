@@ -216,7 +216,10 @@ function drawChart() {
     bars.append(bar);
   }
 }
-function showReport(rows, web = false) {
+function showReport(rows, web = false, context = {}) {
+  reportContext = context;
+  get("snapshotNote").hidden = true;
+  get("saveSnapshot").hidden = rows === sample || Boolean(context.id);
   browserTest = web;
   fields = web ? browserFields : reportFields;
   units[0] = web ? " ms" : " / 100";

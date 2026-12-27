@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="web/styles/plan.css" />
     <link rel="stylesheet" href="web/styles/run.css" />
     <link rel="stylesheet" href="web/styles/insights.css" />
+    <link rel="stylesheet" href="web/styles/history.css" />
   </head>
   <body>
     <header>
@@ -28,7 +29,8 @@
 
     <main id="start">
       <div class="workspace">
-        <button id="inputTab" data-text="workspace"></button
+        <button id="showArchive" data-text="archive"></button
+        ><button id="inputTab" data-text="workspace"></button
         ><button id="catalogTab">
           <span data-text="catalog"></span><b id="total"></b>
         </button>
@@ -357,6 +359,7 @@
         <div class="commands">
           <button id="skipRun" data-text="skipRun" hidden></button
           ><button id="pauseRun"></button
+          ><button id="savePaused" hidden data-text="savePaused"></button
           ><button id="stopRun" data-text="stopRun"></button>
           <button class="dark" id="viewRun" data-text="viewRun"></button
           ><button id="exitRun" data-text="editList"></button>
@@ -383,6 +386,8 @@
       <section class="row tools">
         <div id="filters"></div>
         <div class="actions">
+          <button id="reportArchive" data-text="archive"></button
+          ><button id="saveSnapshot" data-text="saveSnapshot"></button>
           <input hidden type="file" id="file" accept=".csv" />
           <button id="import">
             <svg viewBox="0 0 24 24">
@@ -396,6 +401,7 @@
           </button>
         </div>
       </section>
+      <p id="snapshotNote" role="status" hidden></p>
       <div id="metrics"></div>
       <section id="network">
         <article class="dark globe">
@@ -482,6 +488,76 @@
     </dialog>
     <script src="web/services/analysis.js"></script>
     <script src="web/components/insights.js"></script>
+
+    <dialog id="saveDialog" aria-labelledby="saveTitle">
+      <form id="snapshotForm">
+        <h2 id="saveTitle" data-text="saveSnapshot"></h2>
+        <p id="snapshotHelp"></p>
+        <label
+          ><span data-text="reportName"></span
+          ><input id="snapshotName" maxlength="90" required dir="auto"
+        /></label>
+        <p id="saveError" role="alert"></p>
+        <div class="commands">
+          <button
+            type="submit"
+            class="dark"
+            id="saveNow"
+            data-text="saveNow"
+          ></button
+          ><button
+            type="button"
+            id="cancelSave"
+            data-text="cancelSave"
+          ></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="archiveDialog" aria-labelledby="archiveHeading">
+      <div class="row">
+        <h2 id="archiveHeading" data-text="archive"></h2>
+        <button id="closeArchive" data-text="closeDetail"></button>
+      </div>
+      <p data-text="archivePrivacy"></p>
+      <div class="row">
+        <input type="search" id="historySearch" /><span
+          id="archiveCount"
+        ></span>
+      </div>
+      <div id="snapshots"></div>
+      <p id="historyNotice" role="status"></p>
+      <section id="comparePanel" hidden>
+        <h2 data-text="compareTitle"></h2>
+        <div class="pairControls">
+          <label
+            ><span data-text="baseline"></span
+            ><select id="leftReport"></select
+          ></label>
+          <button id="reversePair" data-text="swapPair"></button>
+          <label
+            ><span data-text="followUp"></span
+            ><select id="rightReport"></select
+          ></label>
+          <button
+            class="dark"
+            id="comparePair"
+            data-text="compareTitle"
+          ></button>
+        </div>
+        <div id="compareResults" hidden>
+          <p id="compareNote" role="status"></p>
+          <div id="comparisonMetrics"></div>
+          <div class="scroll">
+            <table>
+              <thead id="pairHead"></thead>
+              <tbody id="pairBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </dialog>
+    <script src="web/services/history.js"></script>
+    <script src="web/pages/history.js"></script>
     <script src="web/app.js"></script>
   </body>
 </html>

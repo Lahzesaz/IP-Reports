@@ -1,0 +1,141 @@
+#archiveDialog,
+#saveDialog {
+  border: 0;
+  border-radius: 26px;
+  padding: 26px;
+  color: #10234a;
+  width: min(1030px, 94vw);
+  max-height: 90vh;
+  background: #f6f9ff;
+}
+#archiveDialog::backdrop,
+#saveDialog::backdrop {
+  background: #09183899;
+}
+#saveDialog {
+  max-width: 460px;
+}
+#saveDialog form {
+  margin: 0;
+}
+#saveDialog input,
+#historySearch {
+  width: 100%;
+  max-width: none;
+  margin-top: 8px;
+  background: white;
+}
+#historySearch {
+  max-width: 400px;
+  margin: 0;
+}
+#snapshotNote {
+  color: #17665b;
+  overflow-wrap: anywhere;
+}
+#historyNotice,
+#saveError,
+#compareNote {
+  color: #793056;
+}
+#archiveDialog p,
+#saveDialog p {
+  line-height: 1.75;
+  font-size: 13px;
+}
+#archiveDialog .row,
+#overview .actions,
+#overview .tools,
+#comparisonMetrics {
+  flex-wrap: wrap;
+}
+#snapshots {
+  max-height: 32vh;
+  overflow: auto;
+  margin-top: 15px;
+}
+#snapshots > div {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#snapshots > div > div:last-child,
+#comparisonMetrics {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#snapshots small,
+#pairBody small {
+  display: block;
+  margin-top: 5px;
+}
+#snapshots button:first-child {
+  background: #e1eaff;
+  color: #2847b7;
+}
+#snapshots button:last-child {
+  color: #a6234b;
+}
+#comparePanel {
+  border-top: 1px solid #d5e0fd;
+  padding-top: 18px;
+}
+.pairControls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pairControls label {
+  min-width: 0;
+}
+.pairControls select {
+  width: 100%;
+  max-width: none;
+  display: block;
+  margin-top: 6px;
+  border: 1px solid #d5e0fd;
+  background: white;
+  text-overflow: ellipsis;
+}
+#compareResults .scroll {
+  background: white;
+  border-radius: 16px;
+}
+#pairBody td:last-child {
+  color: inherit;
+}
+#pairBody td.better {
+  color: #007968;
+}
+#pairBody td.worse {
+  color: #ae2348;
+}
+@media (max-width: 740px) {
+  .pairControls {
+    grid-template-columns: 1fr;
+  }
+  #archiveDialog,
+  #saveDialog {
+    padding: 16px;
+  }
+  .pairControls button {
+    justify-content: center;
+  }
+  #snapshots button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  #snapshots {
+    max-height: 38vh;
+  }
+}
