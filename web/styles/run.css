@@ -9,10 +9,6 @@
   color: #405389;
   font-size: 13px;
 }
-#localPanel button {
-  width: 100%;
-  justify-content: center;
-}
 #execution {
   max-width: 950px;
   margin: auto;

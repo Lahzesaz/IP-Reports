@@ -4,16 +4,16 @@ function readPlan() {
   return {
     count: plannedTargets.length,
     profile: get("profile").value,
-    checks: Array.from(
+    checks: localSession ? ["ping"] : Array.from(
       document.querySelectorAll("#checks input[name=check]:checked"),
       (box) => box.value,
     ),
     ports: get("ports").value,
     timeout: get("timeout").valueAsNumber,
-    workers: get("workers").disabled ? 1 : get("workers").valueAsNumber,
+    workers: localSession ? 1 : get("workers").valueAsNumber,
     rounds: get("rounds").valueAsNumber,
     interval: get("interval").valueAsNumber,
-    publicIp: get("publicIp").checked,
+    publicIp: !localSession && get("publicIp").checked,
     authorized: get("authorized").checked,
     direct: get("direct").checked,
     external: get("external").checked,
@@ -22,22 +22,12 @@ function readPlan() {
 
 function renderPlan() {
   const input = readPlan();
-  const workers = get("workers");
-  const serial = Boolean(
-    localSession &&
-    input.checks.length === 1 &&
-    input.checks[0] === "ping" &&
-    !input.publicIp,
-  );
-  if (serial !== workers.disabled) {
-    if (serial) {
-      workers.dataset.previous = workers.value;
-      workers.value = "1";
-    } else workers.value = workers.dataset.previous ?? "4";
-    workers.disabled = serial;
-  }
-  input.workers = workers.valueAsNumber;
   const plan = buildPlan(input);
+  if (localSession) {
+    get("planTitle").textContent = words.pingTitle;
+    get("checksTitle").textContent = words.pingSettings;
+    get("downloadPlan").textContent = words.savePingPlan;
+  }
   get("portField").hidden = !input.checks.includes("tcp");
   document
     .querySelectorAll(".repeat")
@@ -54,8 +44,8 @@ function renderPlan() {
         : null,
     ],
     [words.pingSamples, plan.pingTotal],
-    [words.tcpAttempts, plan.tcpTotal],
   ];
+  if (!localSession) estimates.push([words.tcpAttempts, plan.tcpTotal]);
   get("estimates").replaceChildren(
     ...estimates.map(([label, count]) => {
       const item = element("div", label);
@@ -67,10 +57,14 @@ function renderPlan() {
     ? words.scorePossible
     : words.scoreUnavailable;
   get("planStatus").textContent = plan.errors
-    .map((key) => words[key])
+    .map((key) => {
+      if (localSession && key === "badTiming")
+        return get("timeout").validity.valid ? words.repeatTiming : words.pingTiming;
+      return words[key];
+    })
     .join(" ");
   get("downloadPlan").disabled = plan.errors.length > 0;
-  showRunOptions(input, plan);
+  get("beginRun").disabled = !localSession || plan.errors.length > 0;
   return plan;
 }
 
@@ -95,10 +89,10 @@ function downloadPlan(event) {
   add("roundCount", plan.rounds);
   if (plan.interval) add("intervalLabel", plan.interval);
   add("pingSamples", plan.pingTotal);
-  add("tcpAttempts", plan.tcpTotal);
+  if (!localSession) add("tcpAttempts", plan.tcpTotal);
   lines.push(
     words.estimateInfo,
-    get("scoreHint").textContent,
+    localSession ? words.pingInfo : get("scoreHint").textContent,
     "",
     words.authorized,
     words.direct,
@@ -119,6 +113,7 @@ function downloadPlan(event) {
 }
 
 function applyProfile() {
+  if (localSession) return;
   const full = get("profile").value === "full";
   for (const box of document.querySelectorAll("#checks input[name=check]")) {
     box.checked =
@@ -129,6 +124,18 @@ function applyProfile() {
 }
 
 function bindPlanner() {
+  const local = Boolean(localSession);
+  get("planForm").classList.toggle("localPing", local);
+  get("beginRun").hidden = !local;
+  get("pingInfo").hidden = !local;
+  for (const id of ["checks", "workersField", "scoreHint", "estimateInfo", "planOnly", "localPanel"])
+    get(id).hidden = local;
+  if (local) get("downloadPlan").onclick = downloadPlan;
+  else {
+    get("beginRun").type = "button";
+    get("downloadPlan").type = "submit";
+  }
+
   get("configure").onclick = () => {
     plannedTargets = [...updateReview().keys()];
     if (get("configure").disabled) return;
@@ -172,5 +179,10 @@ function bindPlanner() {
       get("external").checked = false;
     renderPlan();
   };
-  get("planForm").onsubmit = downloadPlan;
+  get("planForm").onsubmit = (event) => {
+    event.preventDefault();
+    if (!local) return downloadPlan(event);
+    const plan = renderPlan();
+    if (!plan.errors.length && !currentRun) startRun(plan);
+  };
 }

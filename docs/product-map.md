@@ -10,7 +10,7 @@ Choose or import destinations → validate and review → configure authorized m
 | --- | --- | --- | --- |
 | IP-01 | New analysis, ui/index.html tab-test, core.py parse_targets and import_targets | Implemented locally in [intake](../web/services/targets.js) and [workbook](../web/services/workbook.js) | Manual input, TXT, CSV and XLSX destination import, separate valid, invalid and duplicate counts. Preserve source, provider and location. Distinguish a target list from a completed report. |
 | IP-02 | Catalog, tab-catalog, DB.catalog and add_catalog | Implemented in [catalog](../web/pages/catalog.js) | Search, filter by country and provider, select visible entries, add a destination and send selection to IP-01. |
-| IP-03 | Test plan, ui/app.js plan and config, core.py validate_config | [Planner](../web/pages/plan.js) and [validation](../web/services/plan.js) implemented. Local TXT review only | Show network, case, stage, profile, timing and checks before execution. Require authorization and separate consent for external lookups. |
+| IP-03 | Test plan, ui/app.js plan and config, core.py validate_config | [Planner](../web/pages/plan.js) and [validation](../web/services/plan.js) support Windows Ping setup and static TXT drafts | Show optional network and case, stage, profile and timing. Require authorization and separate consent for external lookups. |
 | IP-04 | Progress, progressPanel, Engine and /api/control | Partial. [Python host for Windows](../desktop/api/server.py) and [run screen](../web/pages/run.js) support sequential Ping across authorized destinations in each round. Resume within the same tab. Retry or skip a failed measurement. Other checks remain pending. | Show tasks completed, elapsed time, ETA, live results, pause, stop, resume and interrupted runs. |
 | IP-05 | Dashboard, tab-results, renderResults and flatten | Implemented in [results](../web/pages/results.js), [insights](../web/components/insights.js), [Python analysis](../desktop/engine/analysis.py) and [globe](../web/components/globe.js) | Keep statuses and unresolved rows visible. Add sortable quality, detail, coverage and measured counts. Map known countries only. |
 | IP-06 | History and comparison, DB.runs, compare_runs, auto_before | [History](../web/pages/history.js) and [comparison](../desktop/engine/comparison.py) implemented with manual report selection | Reopen, resume or retry a saved run. Explain incompatible pairs before displaying differences. |
@@ -23,7 +23,7 @@ Choose or import destinations → validate and review → configure authorized m
 ## Delivery order
 
 1. IP-01 and IP-02 provide primary intake. Above the destination input, users can open the browser test or the Windows Ping guide with a project ZIP download. The online planner also opens the Windows guide. Catalog data stays in browser localStorage. Hostnames receive syntax validation only.
-2. IP-03 prepares a text draft. IP-04 runs a multi-target Windows Ping plan with pause, stop, and manual recovery after refresh. No automatic external checks.
+2. In Windows, IP-03 opens with Ping defaults. Start test launches IP-04 after both confirmations. The static site prepares a text draft. IP-04 supports pause, stop and manual recovery after refresh.
 3. IP-05, IP-07 and IP-10 preserve result detail and reporting. Verify against synthetic rows based on the [measurement rules](measurements.md).
 4. IP-06, IP-08 and IP-09 cover persistence, comparisons, cases and backup. Review package contents before publication.
 

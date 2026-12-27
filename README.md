@@ -15,7 +15,9 @@ Choose Configure analysis to review timing, scope and estimated counts. Download
 
 With Python 3.11+ installed on Windows, run [Start-Windows.cmd](Start-Windows.cmd). The launcher creates or reuses .venv without downloading packages. Keep the console open. The browser opens on 127.0.0.1 port 41783. This origin has separate browser storage from file and hosted pages. Press Ctrl+C in the console to close the host.
 
-Enter authorized public IPv4 addresses or hostnames, configure the plan and switch to Ping only. Confirm direct testing and permission. Start local ping explicitly. DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. The Python engine calls the Windows ICMP API directly. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
+Enter authorized public IPv4 addresses or hostnames and choose **Configure analysis**. Case and network names are optional. Review the Ping settings, confirm permission and direct testing, then choose **Start test**. When the test finishes, choose **View results**.
+
+DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. The Python engine calls the Windows ICMP API directly. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
 
 Pause finishes the outstanding sample. Stop excludes unfinished samples. Refreshing the same tab restores a checkpoint for manual resume when session storage is available. Viewing results or returning to input removes the checkpoint. Export a full JSON report before leaving results to retain raw Ping samples.
 

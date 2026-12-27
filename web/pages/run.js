@@ -7,20 +7,6 @@ let runTimer;
 let sampling = false;
 let lastUpdate = 0;
 
-function showRunOptions(input, plan) {
-  const supported =
-    input.count > 0 &&
-    input.checks.length === 1 &&
-    input.checks[0] === "ping" &&
-    !input.publicIp;
-  get("nativeInfo").textContent = !localSession
-    ? words.launchLocal
-    : words.pingInfo;
-  get("pingOnly").hidden = !localSession || supported;
-  get("beginRun").hidden = !localSession || !supported;
-  get("beginRun").disabled = plan.errors.length > 0;
-}
-
 function saveCheckpoint() {
   try {
     if (!currentRun) sessionStorage.removeItem(checkpointKey);
@@ -63,7 +49,6 @@ function restoreRun(snapshot) {
       get("rounds").value = saved.rounds;
       if (saved.interval) get("interval").value = saved.interval;
     }
-    setPingOnly();
     updateReview();
     openRun();
     saveCheckpoint();
@@ -247,43 +232,34 @@ async function requestSample(run) {
   }
 }
 
-function setPingOnly() {
-  for (const box of document.querySelectorAll("#checks input"))
-    box.checked = box.id === "ping";
+function startRun(plan) {
+  const input = readPlan();
+  currentRun = {
+    started: Date.now(),
+    targets: plannedTargets.map((target) => {
+      const info = metadata.get(target) || catalog.get(target);
+      return { target, country: info?.country, provider: info?.provider };
+    }),
+    stage: get("stage").value,
+    profile: input.profile,
+    network: get("networkName").value,
+    caseName: get("caseName").value,
+    timeout: input.timeout,
+    perRound: profiles[input.profile].ping,
+    rounds: plan.rounds,
+    interval: plan.interval,
+    entries: [],
+    cursor: 0,
+    state: "activeRun",
+    elapsed: 0,
+    workTime: 0,
+    wait: 0,
+  };
+  saveCheckpoint();
+  openRun();
 }
+
 function bindRun() {
-  get("pingOnly").onclick = () => {
-    setPingOnly();
-    renderPlan();
-  };
-  get("beginRun").onclick = () => {
-    const plan = renderPlan();
-    if (!localSession || plan.errors.length || get("beginRun").hidden) return;
-    const input = readPlan();
-    currentRun = {
-      started: Date.now(),
-      targets: plannedTargets.map((target) => {
-        const info = metadata.get(target) || catalog.get(target);
-        return { target, country: info?.country, provider: info?.provider };
-      }),
-      stage: get("stage").value,
-      profile: input.profile,
-      network: get("networkName").value,
-      caseName: get("caseName").value,
-      timeout: input.timeout,
-      perRound: profiles[input.profile].ping,
-      rounds: plan.rounds,
-      interval: plan.interval,
-      entries: [],
-      cursor: 0,
-      state: "activeRun",
-      elapsed: 0,
-      workTime: 0,
-      wait: 0,
-    };
-    saveCheckpoint();
-    openRun();
-  };
   get("pauseRun").onclick = () => {
     if (!localSession || finished()) return;
     changeRunState(

@@ -1,3 +1,4 @@
+#beginRun,
 #configure,
 #downloadPlan {
   justify-content: center;
@@ -5,9 +6,34 @@
   margin: 16px 0 8px;
   padding: 14px;
 }
+#beginRun:disabled,
 #configure:disabled,
 #downloadPlan:disabled {
   cursor: not-allowed;
+}
+#beginRun {
+  font-size: 17px;
+  font-weight: 800;
+}
+.localPing #downloadPlan {
+  margin: 0;
+  padding: 9px;
+  background: transparent;
+  color: #2849bf;
+  border: none;
+}
+.localPing #estimates {
+  grid-template-columns: repeat(2, 1fr);
+}
+.optional,
+#pingInfo {
+  color: #506083;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.consentTitle {
+  margin: 18px 0 12px;
+  font-size: 14px;
 }
 #planner {
   max-width: 1160px;

@@ -7,8 +7,8 @@
     <link rel="icon" href="web/assets/brand/logo.svg" />
     <link rel="stylesheet" href="web/styles/theme.css" />
     <link rel="stylesheet" href="web/styles/targets.css?v=guide2" />
-    <link rel="stylesheet" href="web/styles/plan.css" />
-    <link rel="stylesheet" href="web/styles/run.css" />
+    <link rel="stylesheet" href="web/styles/plan.css?v=ping1" />
+    <link rel="stylesheet" href="web/styles/run.css?v=ping1" />
     <link rel="stylesheet" href="web/styles/insights.css" />
     <link rel="stylesheet" href="web/styles/history.css" />
     <link rel="stylesheet" href="web/styles/summaries.css" />
@@ -197,7 +197,7 @@
             <h2 data-text="contextTitle"></h2>
             <div class="planGrid">
               <label
-                ><span data-text="caseName"></span
+                ><span data-text="caseName"></span> <span class="optional" data-text="optional"></span
                 ><input
                   id="caseName"
                   list="knownCases"
@@ -206,12 +206,12 @@
                   placeholder="CA01"
               /></label>
               <label
-                ><span data-text="networkName"></span
+                ><span data-text="networkName"></span> <span class="optional" data-text="optional"></span
                 ><input id="networkName" maxlength="60" dir="auto"
               /></label>
               <label
                 ><span data-text="stage"></span
-                ><select id="stage">
+                ><select id="stage" required>
                   <option value="PrePurchase" data-text="initial"></option>
                   <option value="Before" data-text="baseline"></option>
                   <option value="AfterDirect" data-text="followUp"></option>
@@ -223,7 +223,7 @@
               ></label>
               <label
                 ><span data-text="profile"></span
-                ><select id="profile">
+                ><select id="profile" required>
                   <option value="flash" data-text="flash"></option>
                   <option value="quick" data-text="quick"></option>
                   <option
@@ -240,7 +240,8 @@
             </div>
           </article>
           <article>
-            <h2 data-text="checkTitle"></h2>
+            <h2 id="checksTitle" data-text="checkTitle"></h2>
+            <p id="pingInfo" data-text="pingInfo" hidden></p>
             <div class="checkGrid" id="checks">
               <label
                 ><input
@@ -310,11 +311,12 @@
                 ><input
                   id="timeout"
                   type="number"
+                  required
                   min="300"
                   max="5000"
                   value="1200"
               /></label>
-              <label
+              <label id="workersField"
                 ><span data-text="workersLabel"></span
                 ><input id="workers" type="number" min="1" max="8" value="4"
               /></label>
@@ -341,16 +343,17 @@
             <div id="plannedTargets" dir="ltr"></div>
           </details>
           <div id="estimates"></div>
-          <small data-text="estimateInfo"></small>
+          <small id="estimateInfo" data-text="estimateInfo"></small>
           <p id="scoreHint"></p>
+          <h3 class="consentTitle" data-text="requiredConfirmations"></h3>
           <div class="permissions">
             <label
-              ><input type="checkbox" id="authorized" /><span
+              ><input type="checkbox" id="authorized" required /><span
                 data-text="authorized"
               ></span
             ></label>
             <label
-              ><input type="checkbox" id="direct" /><span
+              ><input type="checkbox" id="direct" required /><span
                 data-text="direct"
               ></span
             ></label>
@@ -363,22 +366,24 @@
           <button type="button" id="planGuide" class="dark" aria-haspopup="dialog" aria-controls="testGuide" data-text="pingGuideButton"></button>
           <div id="planStatus" role="status"></div>
           <button
-            class="dark"
             type="submit"
+            class="dark"
+            id="beginRun"
+            data-text="beginRun"
+            aria-describedby="planStatus"
+            disabled
+            hidden
+          ></button>
+          <button
+            class="dark"
+            type="button"
             id="downloadPlan"
             data-text="downloadPlan"
           ></button>
-          <small data-text="planOnly"></small>
+          <small id="planOnly" data-text="planOnly"></small>
           <section id="localPanel">
             <h2 data-text="nativeTitle"></h2>
-            <p id="nativeInfo"></p>
-            <button type="button" id="pingOnly" data-text="pingOnly"></button>
-            <button
-              type="button"
-              class="dark"
-              id="beginRun"
-              data-text="beginRun"
-            ></button>
+            <p data-text="launchLocal"></p>
           </section>
         </article>
       </form>
@@ -521,8 +526,8 @@
     <script src="web/vendor/papaparse.min.js"></script>
     <script src="web/data/earth.js"></script>
     <script src="web/data/sample.js"></script>
-    <script src="web/locales/en.js?v=guide2"></script>
-    <script src="web/locales/fa.js?v=guide2"></script>
+    <script src="web/locales/en.js?v=ping1"></script>
+    <script src="web/locales/fa.js?v=ping1"></script>
     <script src="web/components/globe.js"></script>
     <script src="web/services/http.js"></script>
     <script src="web/services/reports.js"></script>
@@ -534,9 +539,9 @@
     <script src="web/services/targets.js"></script>
     <script src="web/pages/catalog.js"></script>
     <script src="web/services/plan.js"></script>
-    <script src="web/pages/plan.js"></script>
+    <script src="web/pages/plan.js?v=ping1"></script>
     <script src="web/services/samples.js"></script>
-    <script src="web/pages/run.js"></script>
+    <script src="web/pages/run.js?v=ping1"></script>
     <dialog id="recordDialog" aria-labelledby="detailTitle">
       <div class="row">
         <h2 dir="ltr" id="detailTitle"></h2>
