@@ -41,3 +41,9 @@ Counts follow current filters. A destination is a normalized target name or IPv4
 ## IP-06 comparison scope
 
 Select two saved reports manually. Pair normalized target, resolved IPv4 and round. Preserve unmatched rows. The local host checks phase, time order, completion, case, network name, profile, sample count, timeout and schedule. A missing pair blocks all changes. Skipped observations and missing metrics get no delta. Loss changes use percentage points. Browser-only and imported reports lack trusted execution settings, so they show raw comparisons only. Restored sessions are excluded from deltas. Route, device and public source identity are not independently verified.
+
+## IP-07 filtered summaries
+
+Provider names ignore case and surrounding spaces. Averages use valid measured rows, giving each observation equal weight. TCP 443 counts fully successful observations over tested observations. Unknown providers share one group.
+
+Stability groups a normalized target and its recorded IPv4 across distinct positive round numbers. Repeated copies of the same round are excluded from metrics. The latency range requires at least two valid medians. TCP 443 counts successful attempts over all attempts in measured rounds. Results describe the sampled rounds only.

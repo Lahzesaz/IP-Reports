@@ -30,3 +30,9 @@ Run `.venv\Scripts\python.exe -m unittest discover -s tests -v` for the Python h
 Save report stores the full result in IndexedDB for the current browser and origin. Paused runs have a separate Save and exit action. Reopening a checkpoint requires manual resume. Keep a separate export before clearing site data.
 
 Save a Baseline and then an After change run with matching settings. Select both in History. The local Python host calculates eligible changes. Imported reports and browser measurements support side-by-side viewing only. See [comparison rules](docs/measurements.md).
+
+## Cases and settings
+
+Create a case for a target, link saved reports and record observations or host health JSON. Matching case names link automatically. Case exports include evidence and linked reports.
+
+Settings controls language, network, profile and timeout defaults. Import a local list of IPv4 addresses or CIDR prefixes, one per line, to display membership in results. A JSON backup includes saved reports, cases, catalog, preferences and rules. Restoring replaces the current site's saved data. Keep backups private.

@@ -35,6 +35,7 @@ function render() {
     filtered.sort((a, b) => compareRows(a, b, sortKey, sortDirection));
   get("noResults").hidden = filtered.length > 0;
   showInsights();
+  renderSummaries();
   Array.from(get("filters").children).forEach((button, index) =>
     button.classList.toggle("active", index === filter),
   );
@@ -138,6 +139,8 @@ function render() {
       "IPv4",
     );
   if (withCoverage) headings.push(words.coverage);
+  const showRules = !browserTest && ruleIndex.size > 0;
+  if (showRules) headings.push(words.localRules);
   headings.splice(1, 0, words.details);
   heading.append(...headings.map((name) => element("th", name)));
   document.querySelector("#records thead").replaceChildren(heading);
@@ -162,6 +165,12 @@ function render() {
           ? format(Number(row.Coverage_pct)) + "%"
           : "—",
       );
+    if (showRules) {
+      const match = matchesLocalRule(row.IPv4 || row.Target);
+      cells.push(
+        match === null ? "—" : match ? words.ruleMatch : words.noRuleMatch,
+      );
+    }
     cells.forEach((value, i) => {
       if (i === 1) {
         const button = element("button", words.details);
@@ -229,6 +238,7 @@ function showReport(rows, web = false, context = {}) {
   get("network").prepend(globe);
   get("measure").value = "1";
 
+  summaryMode = "providers";
   records = rows;
   filter = 0;
   get("search").value = "";

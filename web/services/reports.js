@@ -103,6 +103,9 @@ function exportReport() {
         ...filtered.map((row) => columns.map((name) => row[name] ?? "")),
       ]
     : [headers(), ...filtered.map(values)];
+  downloadCsv(data, records === sample ? "sample.csv" : "ip-report.csv");
+}
+function downloadCsv(data, filename) {
   const csv = Papa.unparse(data, {
     escapeFormulae: true,
   });
@@ -110,7 +113,7 @@ function exportReport() {
   link.href = URL.createObjectURL(
     new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = records === sample ? "sample.csv" : "ip-report.csv";
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

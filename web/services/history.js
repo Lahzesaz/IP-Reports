@@ -1,18 +1,29 @@
 // Store full snapshots only when requested. A failed write must never clear a run.
-function historyTransaction(mode, operation) {
+function historyTransaction(mode, operation, storeName = "reports") {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open("ip-reports-history", 1);
-    request.onupgradeneeded = () =>
-      request.result.createObjectStore("reports", { keyPath: "id" });
+    const request = indexedDB.open("ip-reports-history", 2);
+    request.onupgradeneeded = () => {
+      for (const name of ["reports", "cases"]) {
+        if (!request.result.objectStoreNames.contains(name))
+          request.result.createObjectStore(name, { keyPath: "id" });
+      }
+    };
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
       const db = request.result;
+      let transaction;
       try {
-        const transaction = db.transaction("reports", mode);
-        const action = operation(transaction.objectStore("reports"));
+        transaction = db.transaction(storeName, mode);
+        const action = operation(
+          transaction.objectStore(
+            Array.isArray(storeName) ? storeName[0] : storeName,
+          ),
+          transaction,
+        );
         transaction.oncomplete = () => resolve(action.result);
         transaction.onabort = () => reject(transaction.error);
       } catch (error) {
+        if (transaction) transaction.abort();
         reject(error);
       } finally {
         db.close();

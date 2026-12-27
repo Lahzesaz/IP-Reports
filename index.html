@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="web/styles/run.css" />
     <link rel="stylesheet" href="web/styles/insights.css" />
     <link rel="stylesheet" href="web/styles/history.css" />
+    <link rel="stylesheet" href="web/styles/summaries.css" />
+    <link rel="stylesheet" href="web/styles/management.css" />
   </head>
   <body>
     <header>
@@ -32,8 +34,9 @@
         <button id="showArchive" data-text="archive"></button
         ><button id="inputTab" data-text="workspace"></button
         ><button id="catalogTab">
-          <span data-text="catalog"></span><b id="total"></b>
-        </button>
+          <span data-text="catalog"></span><b id="total"></b></button
+        ><button id="openCases" data-text="casesTitle"></button
+        ><button id="openSettings" data-text="settingsTitle"></button>
       </div>
       <div id="entry">
         <section class="hero">
@@ -147,6 +150,7 @@
       </details>
     </main>
 
+    <datalist id="knownCases"></datalist>
     <main id="planner" hidden>
       <div class="row">
         <h1 data-text="planTitle" tabindex="-1" id="planTitle"></h1>
@@ -161,6 +165,7 @@
                 ><span data-text="caseName"></span
                 ><input
                   id="caseName"
+                  list="knownCases"
                   maxlength="60"
                   dir="auto"
                   placeholder="CA01"
@@ -435,6 +440,23 @@
           <div id="distribution" dir="ltr"></div>
         </article>
       </section>
+      <article id="summaries">
+        <div class="row">
+          <div id="summaryTabs">
+            <button id="providersTab" data-text="providerTitle"></button
+            ><button id="stabilityTab" data-text="stabilityTitle"></button>
+          </div>
+          <button id="summaryDownload" data-text="summaryDownload"></button>
+        </div>
+        <p id="summaryHelp"></p>
+        <p id="summaryEmpty"></p>
+        <div class="scroll">
+          <table id="summaryTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
       <article id="records">
         <div class="row">
           <h2 data-text="records"></h2>
@@ -558,6 +580,164 @@
     </dialog>
     <script src="web/services/history.js"></script>
     <script src="web/pages/history.js"></script>
+    <script src="web/services/summaries.js"></script>
+    <script src="web/components/summaries.js"></script>
+
+    <dialog id="casesDialog" class="management" aria-labelledby="casesHeading">
+      <div class="row">
+        <h2 id="casesHeading" data-text="casesTitle"></h2>
+        <button data-dismiss data-text="closeDetail"></button>
+      </div>
+      <div class="commands">
+        <select id="caseChoice"></select
+        ><button id="newCase" data-text="newCase"></button>
+      </div>
+      <form id="caseForm">
+        <div class="manageGrid">
+          <label
+            ><span data-text="caseName"></span
+            ><input id="caseId" maxlength="60" required
+          /></label>
+          <label
+            ><span data-text="target"></span
+            ><input id="caseTarget" dir="ltr" required
+          /></label>
+          <label
+            ><span data-text="expectedIp"></span
+            ><input id="caseExpected" dir="ltr"
+          /></label>
+          <label
+            ><span data-text="provider"></span
+            ><input id="caseCompany" maxlength="100"
+          /></label>
+        </div>
+        <label
+          ><span data-text="notesLabel"></span
+          ><textarea
+            rows="2"
+            id="caseNotes"
+            maxlength="4000"
+            dir="auto"
+          ></textarea>
+        </label>
+        <div class="commands">
+          <button class="dark" data-text="saveNow"></button
+          ><button
+            type="button"
+            id="removeCase"
+            data-text="removeEntry"
+          ></button>
+        </div>
+      </form>
+      <p id="caseNotice" role="status"></p>
+      <section id="caseDetails" hidden>
+        <div class="commands">
+          <button id="caseBefore" data-text="baseline"></button
+          ><button id="caseAfter" data-text="followUp"></button
+          ><button id="exportCase" data-text="exportCase"></button>
+        </div>
+        <h3 data-text="caseReports"></h3>
+        <div id="linkedReports"></div>
+        <div class="commands">
+          <select id="attachChoice"></select
+          ><button id="attachReport" data-text="attachReport"></button>
+        </div>
+        <h3 data-text="evidenceTitle"></h3>
+        <div class="commands">
+          <select id="evidenceKind">
+            <option value="manualEvidence" data-text="manualEvidence"></option>
+            <option value="routeEvidence" data-text="routeEvidence"></option>
+          </select>
+          <select id="evidenceStatus">
+            <option value="observed" data-text="observed"></option>
+            <option value="passed" data-text="passed"></option>
+            <option value="failed" data-text="failed"></option>
+          </select>
+        </div>
+        <textarea
+          id="evidenceNote"
+          maxlength="4000"
+          rows="2"
+          dir="auto"
+        ></textarea>
+        <div class="commands">
+          <button id="addEvidence" data-text="addEvidence"></button
+          ><input id="healthFile" type="file" accept=".json" hidden /><button
+            id="healthImport"
+            data-text="healthImport"
+          ></button>
+        </div>
+        <div id="evidenceList"></div>
+      </section>
+    </dialog>
+    <dialog
+      id="settingsDialog"
+      class="management"
+      aria-labelledby="settingsHeading"
+    >
+      <div class="row">
+        <h2 id="settingsHeading" data-text="settingsTitle"></h2>
+        <button data-dismiss data-text="closeDetail"></button>
+      </div>
+      <form id="preferences">
+        <div class="manageGrid">
+          <label
+            ><span data-text="languageLabel"></span
+            ><select id="defaultLanguage">
+              <option value="fa">فارسی</option>
+              <option value="en">English</option>
+            </select></label
+          >
+          <label
+            ><span data-text="networkName"></span
+            ><input id="defaultNetwork" maxlength="60"
+          /></label>
+          <label
+            ><span data-text="profile"></span
+            ><select id="defaultProfile"></select
+          ></label>
+          <label
+            ><span data-text="timeoutLabel"></span
+            ><input
+              id="defaultTimeout"
+              type="number"
+              min="300"
+              max="5000"
+              required
+          /></label>
+        </div>
+        <button class="dark" data-text="saveNow"></button>
+      </form>
+      <section>
+        <h3 data-text="localRules"></h3>
+        <p data-text="rulesHelp"></p>
+        <span id="ruleCount"></span>
+        <div class="commands">
+          <input hidden type="file" accept=".txt" id="rulesFile" /><button
+            id="importRules"
+            data-text="importRules"
+          ></button
+          ><button id="clearRules" data-text="removeEntry"></button>
+        </div>
+      </section>
+      <section>
+        <h3 data-text="localData"></h3>
+        <p id="storageInfo"></p>
+        <p data-text="backupHelp"></p>
+        <div class="commands">
+          <button id="backupData" data-text="backupData"></button
+          ><input hidden type="file" id="backupFile" accept=".json" /><button
+            id="restoreData"
+            data-text="restoreData"
+          ></button
+          ><button id="clearData" data-text="clearData"></button>
+        </div>
+      </section>
+      <p id="settingsNotice" role="status"></p>
+    </dialog>
+    <script src="web/services/storage.js"></script>
+    <script src="web/pages/cases.js"></script>
+    <script src="web/pages/settings.js"></script>
     <script src="web/app.js"></script>
   </body>
 </html>

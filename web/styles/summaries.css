@@ -1,0 +1,47 @@
+#summaries {
+  margin-bottom: 16px;
+}
+#summaries .row,
+#summaryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#summaryTabs button[aria-pressed="true"] {
+  background: #162e63;
+  color: white;
+}
+#summaryHelp,
+#summaryEmpty {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #405389;
+  margin-bottom: 0;
+}
+#summaryEmpty:empty {
+  display: none;
+}
+#summaryTable td:first-child {
+  font-weight: 750;
+  color: #2547ae;
+}
+#summaryTable td:last-child {
+  font-weight: 600;
+  color: inherit;
+}
+#summaryTable tbody tr:hover {
+  background: #f4f8ff;
+}
+#summaries .scroll {
+  max-height: 320px;
+}
+#summaries .scroll:has(table[hidden]) {
+  display: none;
+}
+@media (max-width: 600px) {
+  #summaryTabs button,
+  #summaryDownload {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}

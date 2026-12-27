@@ -124,5 +124,8 @@ bindCatalog();
 bindPlanner();
 bindRun();
 bindHistory();
+bindSummaries();
+bindCases();
 showStart();
+bindSettings();
 restoreRun();

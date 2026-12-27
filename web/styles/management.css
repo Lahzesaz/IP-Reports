@@ -1,0 +1,99 @@
+.management {
+  width: min(780px, 94vw);
+  max-height: 90vh;
+  border: none;
+  border-radius: 26px;
+  background: #f5f8ff;
+  color: #10234a;
+  padding: 24px;
+}
+.management::backdrop {
+  background: #09183899;
+}
+.management form,
+.management section {
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.management p,
+.management label,
+.management summary {
+  font-size: 13px;
+  line-height: 1.75;
+}
+.management input:not([hidden]),
+.management select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  background: #eef3ff;
+  border-radius: 12px;
+  padding: 11px;
+}
+.management label {
+  display: block;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+.manageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.management .commands select {
+  min-width: 120px;
+  flex: 1;
+}
+.management pre,
+.management p,
+.management span {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.management details,
+#linkedReports > div {
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #eef3ff;
+}
+#linkedReports > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#linkedReports span {
+  flex: 1;
+}
+#clearData,
+#removeCase,
+#clearRules {
+  color: #ae2348;
+}
+#settingsNotice,
+#caseNotice {
+  position: sticky;
+  bottom: 0;
+  background: #e5eeff;
+  border-radius: 12px;
+  padding: 9px;
+}
+#settingsNotice:empty,
+#caseNotice:empty {
+  display: none;
+}
+@media (max-width: 620px) {
+  .manageGrid {
+    grid-template-columns: 1fr;
+  }
+  .management {
+    padding: 14px;
+  }
+  .management section,
+  .management form {
+    padding: 12px;
+  }
+}
