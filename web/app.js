@@ -75,7 +75,8 @@ function setLanguage() {
       return button;
     }),
   );
-  if (!get("planner").hidden) renderPlan();
+  if (!get("execution").hidden) renderRun();
+  else if (!get("planner").hidden) renderPlan();
   else if (!get("overview").hidden) render();
   else refreshWorkspace();
 }
@@ -112,4 +113,6 @@ function updateNavigation() {
 window.onhashchange = updateNavigation;
 bindCatalog();
 bindPlanner();
+bindRun();
 showStart();
+restoreRun();

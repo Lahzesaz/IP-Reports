@@ -14,6 +14,10 @@ The root entry stays at the same path for local files and project hosting. Both 
 | [web/pages/plan.js](../web/pages/plan.js) | IP-03 form, live summary and bilingual text download |
 | [web/services/plan.js](../web/services/plan.js) | Profiles, bounds, permissions and estimated counts |
 | [web/styles/plan.css](../web/styles/plan.css) | Responsive analysis plan layout |
+| [Start-Windows.cmd](../Start-Windows.cmd) and [desktop/server.cjs](../desktop/server.cjs) | Start the local Node host and measure an ICMP sample with Windows PowerShell |
+| [web/pages/run.js](../web/pages/run.js) | IP-04 progress, session checkpoint and controls |
+| [web/services/samples.js](../web/services/samples.js) | Per-target and per-round progress, checkpoint migration, statistics and missing replies |
+| [web/styles/run.css](../web/styles/run.css) | Run controls and status layout |
 | [web/pages/results.js](../web/pages/results.js) | Report state, cards, chart, filters and table |
 | [web/components/globe.js](../web/components/globe.js) | Canvas projection, animation, pointer and keyboard input |
 | [web/services/reports.js](../web/services/reports.js) | CSV validation, localized headers and export |
@@ -30,6 +34,6 @@ The root entry stays at the same path for local files and project hosting. Both 
 
 1. Locate the feature ID in the [product map](product-map.md). Update its status and file links when work moves.
 2. Keep screen behavior in pages, reusable UI in components and file or network operations in services. Add both language keys together. Keep the two screens on the shared theme.
-3. Put future local Python sources in desktop/ only when ported. Keep runtime data, .tools/, personal catalogs, backups and raw exports outside the published files. The archive is a reference, never a deployment artifact.
-4. Run `node tests/structure.cjs`, `node tests/targets.cjs` and `node tests/plan.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
+3. Keep local host code in desktop/. Keep runtime data, .tools/, personal catalogs, backups and raw exports outside the published files. The archive is a reference, never a deployment artifact.
+4. Run `node tests/structure.cjs`, `node tests/targets.cjs`, `node tests/plan.cjs` and `node tests/run.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
 5. Review the file list and confirm the status table before publishing. No publishing workflow is configured yet.

@@ -9,4 +9,14 @@ Open [index.html](index.html) directly in a modern browser. No build or server i
 
 Run `node tests/structure.cjs` and `node tests/targets.cjs` after moving files or editing translations.
 
-Choose Configure analysis to review timing, scope and estimated counts. Download plan saves a local text draft including target names. No network test runs from this screen. Run `node tests/plan.cjs` to verify the planner.
+Choose Configure analysis to review timing, scope and estimated counts. Download plan saves a local text draft including target names. A static page cannot run this plan. Run `node tests/plan.cjs` to verify the planner.
+
+## Windows local ping
+
+With Node.js 22+ and Windows PowerShell installed, run [Start-Windows.cmd](Start-Windows.cmd). Keep the console open. The browser opens on 127.0.0.1 port 41783. This origin has separate browser storage from file and hosted pages. Press Ctrl+C in the console to close the host.
+
+Enter authorized public IPv4 addresses or hostnames, configure the plan and switch to Ping only. Confirm direct testing and permission. Start local ping explicitly. DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. Elapsed time also includes PowerShell startup. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
+
+Pause finishes the outstanding sample. Stop excludes unfinished samples. Refreshing the same tab restores a checkpoint for manual resume when session storage is available. Viewing results or returning to input removes the checkpoint. Export CSV before leaving results. Files include destination and case details. Review them before sharing.
+
+Run `node tests/run.cjs` for offline host and statistics tests.

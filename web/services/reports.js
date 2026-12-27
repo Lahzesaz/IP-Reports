@@ -55,13 +55,44 @@ async function importReport(event) {
   const keys = web ? browserFields : reportFields;
   if (
     result.errors.length ||
-    !rows.some((row) => keys.some((key) => numeric(row[key])))
+    (!rows.some((row) => keys.some((key) => numeric(row[key]))) &&
+      !rows.every(
+        (row) => row.Status === "SKIPPED" && row.Round && row.Ping_sent === "0",
+      ))
   )
     return alert(words.invalid);
   showReport(rows, web);
 }
 function exportReport() {
-  const csv = Papa.unparse([headers(), ...filtered.map(values)], {
+  const pingReport =
+    !browserTest &&
+    records[0]?.Ping_sent !== undefined &&
+    records[0]?.Round !== undefined;
+  const columns = [
+    "Target",
+    "IPv4",
+    "Round",
+    "Status",
+    "Ping_sent",
+    "Ping_received",
+    "Median_ms",
+    "Jitter_ms",
+    "Loss_pct",
+    "Score",
+    "Provider",
+    "Country",
+    "Case",
+    "Network",
+    "Profile",
+    "Stage",
+  ];
+  const data = pingReport
+    ? [
+        columns,
+        ...filtered.map((row) => columns.map((name) => row[name] ?? "")),
+      ]
+    : [headers(), ...filtered.map(values)];
+  const csv = Papa.unparse(data, {
     escapeFormulae: true,
   });
   const link = element("a", "");

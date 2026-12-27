@@ -1,3 +1,12 @@
+function translateStatus(status) {
+  const key = {
+    MEASURED: "measured",
+    STOPPED: "stoppedRun",
+    SKIPPED: "skipped",
+    IN_PROGRESS: "activeRun",
+  }[status];
+  return words[key] || status;
+}
 function render() {
   const query = get("search").value.trim().toLowerCase();
   filtered = records.filter((row) => {
@@ -96,15 +105,36 @@ function render() {
   );
   drawChart();
   const heading = element("tr", "");
-  heading.append(...headers().map((name) => element("th", name)));
+  const withRounds = records[0]?.Round !== undefined;
+  const headings = headers();
+  if (withRounds)
+    headings.push(
+      words.roundCount,
+      words.sent,
+      words.received,
+      words.statusLabel,
+      "IPv4",
+    );
+  heading.append(...headings.map((name) => element("th", name)));
   document.querySelector("#records thead").replaceChildren(heading);
   const body = document.querySelector("#records tbody");
   body.replaceChildren();
   filtered.forEach((row, index) => {
     const tr = body.insertRow();
-    values(row, index).forEach((value, i) => {
+    const cells = values(row, index);
+    if (withRounds) {
+      cells[1] = row.Target || row.IPv4;
+      cells.push(
+        row.Round,
+        row.Ping_sent,
+        row.Ping_received,
+        translateStatus(row.Status),
+        row.IPv4,
+      );
+    }
+    cells.forEach((value, i) => {
       const cell = tr.insertCell();
-      cell.textContent = value || "—";
+      cell.textContent = value === "" ? "—" : (value ?? "—");
       cell.dir = i === 1 ? "ltr" : "auto";
     });
   });

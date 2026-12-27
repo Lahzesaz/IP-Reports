@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="web/styles/theme.css" />
     <link rel="stylesheet" href="web/styles/targets.css" />
     <link rel="stylesheet" href="web/styles/plan.css" />
+    <link rel="stylesheet" href="web/styles/run.css" />
   </head>
   <body>
     <header>
@@ -324,8 +325,54 @@
             data-text="downloadPlan"
           ></button>
           <small data-text="planOnly"></small>
+          <section id="localPanel">
+            <h2 data-text="nativeTitle"></h2>
+            <p id="nativeInfo"></p>
+            <button type="button" id="pingOnly" data-text="pingOnly"></button>
+            <button
+              type="button"
+              class="dark"
+              id="beginRun"
+              data-text="beginRun"
+            ></button>
+          </section>
         </article>
       </form>
+    </main>
+
+    <main id="execution" hidden>
+      <h1 data-text="nativeTitle"></h1>
+      <article>
+        <div class="row">
+          <strong id="activeTarget" dir="ltr"></strong
+          ><span id="runState" role="status"></span>
+        </div>
+        <div id="runPosition"></div>
+        <progress id="runBar"></progress>
+        <div class="row" id="timing">
+          <span id="sampleCount"></span><span id="elapsed"></span
+          ><span id="eta"></span>
+        </div>
+        <div class="commands">
+          <button id="skipRun" data-text="skipRun" hidden></button
+          ><button id="pauseRun"></button
+          ><button id="stopRun" data-text="stopRun"></button>
+          <button class="dark" id="viewRun" data-text="viewRun"></button
+          ><button id="exitRun" data-text="editList"></button>
+        </div>
+        <p id="runNote"></p>
+      </article>
+      <article>
+        <h2 data-text="roundResults"></h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="liveHead"></tr>
+            </thead>
+            <tbody id="liveRows"></tbody>
+          </table>
+        </div>
+      </article>
     </main>
     <main id="overview" hidden>
       <section class="row">
@@ -401,6 +448,8 @@
     <script src="web/pages/catalog.js"></script>
     <script src="web/services/plan.js"></script>
     <script src="web/pages/plan.js"></script>
+    <script src="web/services/samples.js"></script>
+    <script src="web/pages/run.js"></script>
     <script src="web/app.js"></script>
   </body>
 </html>

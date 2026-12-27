@@ -10,7 +10,7 @@ function readPlan() {
     ),
     ports: get("ports").value,
     timeout: get("timeout").valueAsNumber,
-    workers: get("workers").valueAsNumber,
+    workers: get("workers").disabled ? 1 : get("workers").valueAsNumber,
     rounds: get("rounds").valueAsNumber,
     interval: get("interval").valueAsNumber,
     publicIp: get("publicIp").checked,
@@ -22,6 +22,21 @@ function readPlan() {
 
 function renderPlan() {
   const input = readPlan();
+  const workers = get("workers");
+  const serial = Boolean(
+    localSession &&
+    input.checks.length === 1 &&
+    input.checks[0] === "ping" &&
+    !input.publicIp,
+  );
+  if (serial !== workers.disabled) {
+    if (serial) {
+      workers.dataset.previous = workers.value;
+      workers.value = "1";
+    } else workers.value = workers.dataset.previous ?? "4";
+    workers.disabled = serial;
+  }
+  input.workers = workers.valueAsNumber;
   const plan = buildPlan(input);
   get("portField").hidden = !input.checks.includes("tcp");
   document
@@ -55,6 +70,7 @@ function renderPlan() {
     .map((key) => words[key])
     .join(" ");
   get("downloadPlan").disabled = plan.errors.length > 0;
+  showRunOptions(input, plan);
   return plan;
 }
 
