@@ -13,10 +13,14 @@ Choose Configure analysis to review timing, scope and estimated counts. Download
 
 ## Windows local ping
 
-With Node.js 22+ and Windows PowerShell installed, run [Start-Windows.cmd](Start-Windows.cmd). Keep the console open. The browser opens on 127.0.0.1 port 41783. This origin has separate browser storage from file and hosted pages. Press Ctrl+C in the console to close the host.
+With Python 3.11+ installed on Windows, run [Start-Windows.cmd](Start-Windows.cmd). The launcher creates or reuses .venv without downloading packages. Keep the console open. The browser opens on 127.0.0.1 port 41783. This origin has separate browser storage from file and hosted pages. Press Ctrl+C in the console to close the host.
 
-Enter authorized public IPv4 addresses or hostnames, configure the plan and switch to Ping only. Confirm direct testing and permission. Start local ping explicitly. DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. Elapsed time also includes PowerShell startup. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
+Enter authorized public IPv4 addresses or hostnames, configure the plan and switch to Ping only. Confirm direct testing and permission. Start local ping explicitly. DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. The Python engine calls the Windows ICMP API directly. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
 
 Pause finishes the outstanding sample. Stop excludes unfinished samples. Refreshing the same tab restores a checkpoint for manual resume when session storage is available. Viewing results or returning to input removes the checkpoint. Export CSV before leaving results. Files include destination and case details. Review them before sharing.
 
-Run `node tests/run.cjs` for offline host and statistics tests.
+## Development
+
+From the repository root, run `.venv\Scripts\python.exe -m desktop.main --no-browser` to skip automatic browser launch. Restart the host after editing web assets. The Windows runtime uses the standard library only. See [desktop/requirements.txt](desktop/requirements.txt).
+
+Run `.venv\Scripts\python.exe -m unittest discover -s tests -v` for the Python host and loopback tests. Node.js is optional for browser code tests including `node tests/run.cjs`. The app itself does not require Node.js.

@@ -14,7 +14,12 @@ The root entry stays at the same path for local files and project hosting. Both 
 | [web/pages/plan.js](../web/pages/plan.js) | IP-03 form, live summary and bilingual text download |
 | [web/services/plan.js](../web/services/plan.js) | Profiles, bounds, permissions and estimated counts |
 | [web/styles/plan.css](../web/styles/plan.css) | Responsive analysis plan layout |
-| [Start-Windows.cmd](../Start-Windows.cmd) and [desktop/server.cjs](../desktop/server.cjs) | Start the local Node host and measure an ICMP sample with Windows PowerShell |
+| [Start-Windows.cmd](../Start-Windows.cmd) and [desktop/main.py](../desktop/main.py) | Prepare the project environment and start the Windows app |
+| [desktop/api/server.py](../desktop/api/server.py) | Loopback session, HTTP endpoints and single measurement lock |
+| [desktop/api/assets.py](../desktop/api/assets.py) | Dashboard HTML and allowed local files |
+| [desktop/engine/targets.py](../desktop/engine/targets.py) | Validate requests and resolved public IPv4 addresses |
+| [desktop/engine/ping.py](../desktop/engine/ping.py) | Windows ICMP adapter. A timeout is distinct from a local error |
+| [tests/test_desktop.py](../tests/test_desktop.py) | Python unit and HTTP tests, plus a Windows loopback check |
 | [web/pages/run.js](../web/pages/run.js) | IP-04 progress, session checkpoint and controls |
 | [web/services/samples.js](../web/services/samples.js) | Per-target and per-round progress, checkpoint migration, statistics and missing replies |
 | [web/styles/run.css](../web/styles/run.css) | Run controls and status layout |
@@ -35,5 +40,5 @@ The root entry stays at the same path for local files and project hosting. Both 
 1. Locate the feature ID in the [product map](product-map.md). Update its status and file links when work moves.
 2. Keep screen behavior in pages, reusable UI in components and file or network operations in services. Add both language keys together. Keep the two screens on the shared theme.
 3. Keep local host code in desktop/. Keep runtime data, .tools/, personal catalogs, backups and raw exports outside the published files. The archive is a reference, never a deployment artifact.
-4. Run `node tests/structure.cjs`, `node tests/targets.cjs`, `node tests/plan.cjs` and `node tests/run.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
+4. Run `.venv\Scripts\python.exe -m unittest discover -s tests` for the desktop. For the browser, run `node tests/structure.cjs`, `node tests/targets.cjs`, `node tests/plan.cjs` and `node tests/run.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
 5. Review the file list and confirm the status table before publishing. No publishing workflow is configured yet.

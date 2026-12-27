@@ -142,6 +142,3 @@ async function readTargetFile(file) {
     throw Error("badList");
   return readTargetTable(parsed.data);
 }
-
-if (typeof module !== "undefined")
-  module.exports = { canonicalTarget, publicIPv4 };

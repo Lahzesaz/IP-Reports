@@ -141,7 +141,7 @@ const enLabels = {
     "No quality score with these settings. Scoring requires Ping and TCP 443 on Quick or above.",
   nativeTitle: "Local ping",
   launchLocal:
-    "For local ping, open Start-Windows.cmd on Windows with Node.js 22+. The static site prepares plans only.",
+    "For local ping, open Start-Windows.cmd on Windows with Python 3.11+. The static site prepares plans only.",
   pingInfo:
     "Only Ping is available here. Each round measures the authorized list in order, one sample at a time. Each hostname uses one public IPv4 for the entire run.",
   pingOnly: "Switch plan to Ping only",
