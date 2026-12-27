@@ -1,0 +1,5 @@
+.tools/
+Storage/
+*.csv
+.venv/
+__pycache__/

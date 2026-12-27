@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IP Reports</title>
+    <link rel="icon" href="web/assets/brand/logo.svg" />
+    <link rel="stylesheet" href="web/styles/theme.css" />
+    <link rel="stylesheet" href="web/styles/targets.css" />
+    <link rel="stylesheet" href="web/styles/plan.css" />
+  </head>
+  <body>
+    <header>
+      <strong dir="ltr"
+        ><img width="42" src="web/assets/brand/logo.svg" alt="" />IP
+        Reports</strong
+      >
+      <nav hidden>
+        <button id="home" data-text="home"></button>
+        <a href="#overview" data-text="overview"></a
+        ><a href="#network" data-text="network"></a
+        ><a href="#records" data-text="records"></a>
+      </nav>
+      <button id="language"></button>
+    </header>
+
+    <main id="start">
+      <div class="workspace">
+        <button id="inputTab" data-text="workspace"></button
+        ><button id="catalogTab">
+          <span data-text="catalog"></span><b id="total"></b>
+        </button>
+      </div>
+      <div id="entry">
+        <section class="hero">
+          <div class="intro">
+            <span class="badge" data-text="badge"></span>
+            <h1 data-text="headline"></h1>
+
+            <p data-text="instructions"></p>
+            <label for="targets" data-text="targetLabel"></label>
+            <textarea
+              spellcheck="false"
+              id="targets"
+              rows="4"
+              dir="ltr"
+              placeholder="8.8.8.8&#10;example.org"
+            ></textarea>
+            <div id="counts" aria-live="polite"></div>
+            <details id="issues">
+              <summary data-text="issues"></summary>
+              <div id="details"></div>
+            </details>
+            <div class="commands">
+              <button id="loadTargets" data-text="loadTargets"></button>
+              <input
+                hidden
+                id="listFile"
+                type="file"
+                accept=".txt,.csv,.xlsx"
+              />
+              <button id="saveList" data-text="saveList"></button>
+              <button id="clean" data-text="clean"></button>
+              <button id="clear" data-text="clear"></button>
+            </div>
+            <small id="limit" data-text="limit"></small>
+            <button id="configure" class="dark" data-text="configure"></button>
+            <small id="planHint"></small>
+          </div>
+          <div id="visual"></div>
+        </section>
+      </div>
+      <article id="catalog" hidden>
+        <div class="row">
+          <h2 data-text="catalog"></h2>
+          <button id="addOne" data-text="addOne"></button>
+        </div>
+        <p data-text="storage"></p>
+        <form hidden id="single" class="commands">
+          <input id="address" dir="ltr" required /><input id="company" /><input
+            id="region"
+          /><input id="city" /> <button class="dark" data-text="add"></button>
+        </form>
+        <div class="commands">
+          <input type="search" id="find" /><select id="providerFilter"></select
+          ><select id="countryFilter"></select>
+        </div>
+        <div class="commands">
+          <button id="selectAll" data-text="selectAll"></button
+          ><button id="deselect" data-text="deselect"></button>
+          <button id="use" class="dark" data-text="use"></button
+          ><button id="delete" data-text="delete"></button>
+          <span id="selected"></span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-text="pick"></th>
+                <th data-text="target"></th>
+                <th data-text="provider"></th>
+                <th data-text="country"></th>
+                <th data-text="city"></th>
+                <th data-text="origin"></th>
+              </tr>
+            </thead>
+            <tbody id="catalogRows"></tbody>
+          </table>
+        </div>
+        <p id="noRows" data-text="noRows"></p>
+      </article>
+      <p id="notice" role="status"></p>
+      <section class="shortcuts">
+        <button id="upload">
+          <span class="symbol">↑</span
+          ><span
+            ><b data-text="openReport"></b><small data-text="uploadInfo"></small
+          ></span>
+        </button>
+        <button id="demo">
+          <span class="symbol">▥</span
+          ><span
+            ><b data-text="demo"></b><small data-text="demoInfo"></small
+          ></span>
+        </button>
+      </section>
+      <details class="diagnostic">
+        <summary data-text="web"></summary>
+        <p data-text="description"></p>
+        <form id="test">
+          <label for="destination" data-text="destination"></label>
+          <div class="choices">
+            <select id="destination" dir="ltr">
+              <option value="all" data-text="all"></option>
+              <option>Cloudflare</option>
+              <option>Google</option>
+              <option>GitHub</option>
+            </select>
+            <button class="dark" id="run" data-text="run"></button>
+          </div>
+          <small role="status" id="progress"></small>
+        </form>
+      </details>
+    </main>
+
+    <main id="planner" hidden>
+      <div class="row">
+        <h1 data-text="planTitle" tabindex="-1" id="planTitle"></h1>
+        <button id="backToList" data-text="editList"></button>
+      </div>
+      <form id="planForm" novalidate>
+        <div class="planFields">
+          <article>
+            <h2 data-text="contextTitle"></h2>
+            <div class="planGrid">
+              <label
+                ><span data-text="caseName"></span
+                ><input
+                  id="caseName"
+                  maxlength="60"
+                  dir="auto"
+                  placeholder="CA01"
+              /></label>
+              <label
+                ><span data-text="networkName"></span
+                ><input id="networkName" maxlength="60" dir="auto"
+              /></label>
+              <label
+                ><span data-text="stage"></span
+                ><select id="stage">
+                  <option value="PrePurchase" data-text="initial"></option>
+                  <option value="Before" data-text="baseline"></option>
+                  <option value="AfterDirect" data-text="followUp"></option>
+                  <option value="Diagnose" data-text="diagnose"></option>
+                  <option
+                    value="Stability"
+                    data-text="stability"
+                  ></option></select
+              ></label>
+              <label
+                ><span data-text="profile"></span
+                ><select id="profile">
+                  <option value="flash" data-text="flash"></option>
+                  <option value="quick" data-text="quick"></option>
+                  <option
+                    value="standard"
+                    selected
+                    data-text="standard"
+                  ></option>
+                  <option value="full" data-text="full"></option>
+                  <option
+                    value="stability"
+                    data-text="stability"
+                  ></option></select
+              ></label>
+            </div>
+          </article>
+          <article>
+            <h2 data-text="checkTitle"></h2>
+            <div class="checkGrid" id="checks">
+              <label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="ping"
+                  id="ping"
+                  checked
+                /><span dir="ltr">PING</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="tcp"
+                  id="tcp"
+                  checked
+                /><span dir="ltr">TCP</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="trace"
+                  id="trace"
+                /><span dir="ltr">TRACE</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="mtu"
+                  id="mtu"
+                /><span dir="ltr">MTU</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="ptr"
+                  id="ptr"
+                /><span dir="ltr">PTR</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="bgp"
+                  id="bgp"
+                /><span dir="ltr">BGP</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="check"
+                  value="rpki"
+                  id="rpki"
+                /><span dir="ltr">RPKI</span></label
+              >
+              <label
+                ><input type="checkbox" id="publicIp" /><span
+                  data-text="publicIp"
+                ></span
+              ></label>
+            </div>
+            <div class="planGrid">
+              <label id="portField"
+                ><span data-text="ports"></span
+                ><input id="ports" dir="ltr" value="80, 443"
+              /></label>
+              <label
+                ><span data-text="timeoutLabel"></span
+                ><input
+                  id="timeout"
+                  type="number"
+                  min="300"
+                  max="5000"
+                  value="1200"
+              /></label>
+              <label
+                ><span data-text="workersLabel"></span
+                ><input id="workers" type="number" min="1" max="8" value="4"
+              /></label>
+              <label class="repeat" hidden
+                ><span data-text="roundsLabel"></span
+                ><input id="rounds" type="number" min="1" max="12" value="3"
+              /></label>
+              <label class="repeat" hidden
+                ><span data-text="intervalLabel"></span
+                ><input
+                  id="interval"
+                  type="number"
+                  min="15"
+                  max="3600"
+                  value="60"
+              /></label>
+            </div>
+          </article>
+        </div>
+        <article class="planReview">
+          <h2 data-text="summaryTitle"></h2>
+          <details>
+            <summary id="targetSummary"></summary>
+            <div id="plannedTargets" dir="ltr"></div>
+          </details>
+          <div id="estimates"></div>
+          <small data-text="estimateInfo"></small>
+          <p id="scoreHint"></p>
+          <div class="permissions">
+            <label
+              ><input type="checkbox" id="authorized" /><span
+                data-text="authorized"
+              ></span
+            ></label>
+            <label
+              ><input type="checkbox" id="direct" /><span
+                data-text="direct"
+              ></span
+            ></label>
+            <label id="externalField" hidden
+              ><input type="checkbox" id="external" /><span
+                data-text="external"
+              ></span
+            ></label>
+          </div>
+          <div id="planStatus" role="status"></div>
+          <button
+            class="dark"
+            type="submit"
+            id="downloadPlan"
+            data-text="downloadPlan"
+          ></button>
+          <small data-text="planOnly"></small>
+        </article>
+      </form>
+    </main>
+    <main id="overview" hidden>
+      <section class="row">
+        <h1 data-text="title"></h1>
+        <span id="source"></span>
+      </section>
+      <section class="row tools">
+        <div id="filters"></div>
+        <div class="actions">
+          <input hidden type="file" id="file" accept=".csv" />
+          <button id="import">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6" /></svg
+            ><span data-text="load"></span>
+          </button>
+          <button class="dark" id="export">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+            ><span data-text="export"></span>
+          </button>
+        </div>
+      </section>
+      <div id="metrics"></div>
+      <section id="network">
+        <article class="dark globe">
+          <canvas tabindex="0"></canvas>
+          <div class="overlay">
+            <h2 data-text="map"></h2>
+            <small id="countries"></small>
+          </div>
+          <button id="spin"></button
+          ><small class="hint" data-text="drag"></small>
+        </article>
+        <article class="chart">
+          <div class="row">
+            <h2 data-text="chart"></h2>
+            <select id="measure"></select>
+          </div>
+          <div id="bars" dir="ltr"></div>
+          <small id="caption"></small>
+        </article>
+      </section>
+      <article id="records">
+        <div class="row">
+          <h2 data-text="records"></h2>
+          <input id="search" type="search" />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+      <footer>
+        <span data-text="privacy"></span
+        ><button id="reset" data-text="reset"></button>
+      </footer>
+    </main>
+    <script src="web/vendor/papaparse.min.js"></script>
+    <script src="web/data/earth.js"></script>
+    <script src="web/data/sample.js"></script>
+    <script src="web/locales/en.js"></script>
+    <script src="web/locales/fa.js"></script>
+    <script src="web/components/globe.js"></script>
+    <script src="web/services/http.js"></script>
+    <script src="web/services/reports.js"></script>
+    <script src="web/pages/start.js"></script>
+    <script src="web/pages/results.js"></script>
+    <script src="web/vendor/fflate.js"></script>
+    <script src="web/services/workbook.js"></script>
+    <script src="web/services/targets.js"></script>
+    <script src="web/pages/catalog.js"></script>
+    <script src="web/services/plan.js"></script>
+    <script src="web/pages/plan.js"></script>
+    <script src="web/app.js"></script>
+  </body>
+</html>

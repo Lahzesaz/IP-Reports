@@ -1,0 +1,158 @@
+#configure,
+#downloadPlan {
+  justify-content: center;
+  width: 100%;
+  margin: 16px 0 8px;
+  padding: 14px;
+}
+#configure:disabled,
+#downloadPlan:disabled {
+  cursor: not-allowed;
+}
+#planner {
+  max-width: 1160px;
+  margin: auto;
+}
+#planTitle:focus {
+  outline: none;
+}
+#planForm,
+.planFields,
+.planGrid,
+.checkGrid,
+.permissions,
+#estimates {
+  display: grid;
+  gap: 16px;
+}
+#planForm {
+  margin: 8px 0;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: start;
+  font-weight: 500;
+}
+.planFields,
+.planReview {
+  min-width: 0;
+}
+.planGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  margin-top: 16px;
+}
+#planner label {
+  font-size: 13px;
+  font-weight: 650;
+  min-width: 0;
+}
+#planner input:not([type="checkbox"]),
+#planner select {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-top: 7px;
+  background: #f4f7ff;
+  border: 1px solid #d5e0fd;
+  border-radius: 12px;
+  padding: 12px;
+}
+#planner input[type="number"] {
+  direction: ltr;
+}
+.checkGrid {
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 10px;
+  margin: 17px auto;
+}
+.checkGrid label,
+.permissions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.checkGrid label {
+  padding: 10px;
+  background: #eff3fd;
+  border-radius: 12px;
+}
+.checkGrid label:has(:checked) {
+  background: #dce7ff;
+  color: #203bb8;
+}
+#planner input[type="checkbox"] {
+  accent-color: #4056de;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+.planReview details {
+  margin: 16px 0;
+  color: #2849bf;
+}
+#plannedTargets {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 132px;
+  overflow: auto;
+  padding: 10px;
+  background: #f5f8ff;
+  margin: 8px 0;
+}
+#estimates {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+#estimates div {
+  padding: 12px 6px;
+  text-align: center;
+  background: #e6eeff;
+  border-radius: 14px;
+}
+#estimates div:first-child {
+  background: #d2f9ef;
+}
+#estimates div:last-child {
+  background: #ece6ff;
+}
+#estimates b {
+  display: block;
+  font-size: 23px;
+  margin-top: 6px;
+}
+#scoreHint,
+#planStatus {
+  font-size: 13px;
+  line-height: 1.8;
+}
+#scoreHint {
+  color: #405389;
+  border-bottom: 1px solid #e1e9fa;
+  padding-bottom: 14px;
+}
+#planStatus {
+  color: #93274b;
+  margin-top: 12px;
+}
+#planner small {
+  display: block;
+  line-height: 1.7;
+}
+@media (max-width: 850px) {
+  #planForm {
+    grid-template-columns: 1fr;
+  }
+  #planner .row {
+    flex-wrap: wrap;
+  }
+  #planTitle {
+    font-size: 25px;
+  }
+  #planner article {
+    padding: 17px;
+  }
+}

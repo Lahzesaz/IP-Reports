@@ -1,0 +1,35 @@
+# Source layout
+
+The root entry stays at the same path for local files and project hosting. Both screens share one HTML document. Classic scripts load in the order listed in index.html so local use requires no fetch for templates or translations.
+
+| Path | Responsibility |
+| --- | --- |
+| [index.html](../index.html) | Document, shared navigation, start and overview markup, script order |
+| [web/app.js](../web/app.js) | Shared state, language switching, navigation and event binding |
+| [web/pages/start.js](../web/pages/start.js) | Start view and browser test progress |
+| [web/pages/catalog.js](../web/pages/catalog.js) | IP-01 review, IP-02 local storage, filters and selection |
+| [web/services/targets.js](../web/services/targets.js) | Address validation, deduplication and table headings |
+| [web/services/workbook.js](../web/services/workbook.js) | XLSX cell extraction with bundled fflate |
+| [web/styles/targets.css](../web/styles/targets.css) | Intake and catalog layout |
+| [web/pages/plan.js](../web/pages/plan.js) | IP-03 form, live summary and bilingual text download |
+| [web/services/plan.js](../web/services/plan.js) | Profiles, bounds, permissions and estimated counts |
+| [web/styles/plan.css](../web/styles/plan.css) | Responsive analysis plan layout |
+| [web/pages/results.js](../web/pages/results.js) | Report state, cards, chart, filters and table |
+| [web/components/globe.js](../web/components/globe.js) | Canvas projection, animation, pointer and keyboard input |
+| [web/services/reports.js](../web/services/reports.js) | CSV validation, localized headers and export |
+| [web/services/http.js](../web/services/http.js) | Optional browser timing for fixed destinations |
+| [web/locales](../web/locales) | English and Persian labels, same keys in both files |
+| [web/styles/theme.css](../web/styles/theme.css) | Shared typography, colors, layout and responsive rules |
+| [web/assets](../web/assets) | Brand artwork and bundled font files |
+| [web/data](../web/data) | Synthetic examples and derived world-atlas geography |
+| [web/vendor](../web/vendor) and [web/licenses](../web/licenses) | Papa Parse, fflate and third-party notices |
+| [tests](../tests) | Repeatable checks using synthetic data |
+| [docs](.) | Product status, measurements and source map |
+
+## Change workflow
+
+1. Locate the feature ID in the [product map](product-map.md). Update its status and file links when work moves.
+2. Keep screen behavior in pages, reusable UI in components and file or network operations in services. Add both language keys together. Keep the two screens on the shared theme.
+3. Put future local Python sources in desktop/ only when ported. Keep runtime data, .tools/, personal catalogs, backups and raw exports outside the published files. The archive is a reference, never a deployment artifact.
+4. Run `node tests/structure.cjs`, `node tests/targets.cjs` and `node tests/plan.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
+5. Review the file list and confirm the status table before publishing. No publishing workflow is configured yet.

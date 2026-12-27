@@ -1,0 +1,35 @@
+# Measurement and report rules
+
+Reference behavior from core.py in the supplied archive. These are compatibility notes for the future port. The web prototype displays imported scores without recomputing them.
+
+## Intake and planning
+
+- canonical and parse_targets (21–57) normalize hostnames, preserve first occurrence and distinguish invalid from repeated input. Literal targets must be public IPv4. Syntax validation alone cannot prove a hostname resolves publicly.
+- read_excel_catalog and import_targets (61–106) handle workbook metadata, TXT and CSV. CSV destination keys include Target, IP, IPv4 and Hostname. A result file has measurement columns as well.
+- PROFILES and validate_config (410–430) define flash, quick, standard, full and stability. The original limit is 250 unique targets, reduced to 30 for multiple rounds. The planning screen also records case, network, authorization and direct test acknowledgement. External lookups are opt-in.
+- The original measurement record can include DNS, reverse lookup, ICMP, TCP, route, MTU, ASN, prefix, BGP and RPKI. Metadata-only records and local errors must remain distinct from a measured failure.
+
+## Quality score
+
+ping_stats (290–294) uses valid replies for median and nearest-rank P95. Jitter is the mean absolute difference of adjacent successful samples. A failed sample breaks adjacency. Local or invalid echo errors suppress loss.
+
+score (307–319) returns no score for a non-MEASURED status, local errors or a known median at or below 1 ms. The ping group requires at least five sent samples and known loss.
+
+| Component | Weight | Value |
+| --- | ---: | --- |
+| Delivery | 25 | 100 − loss percentage |
+| Median | 20 | max(0, 100 − max(0, median ms − 50) / 3), when known |
+| Jitter | 15 | max(0, 100 − 2 × jitter ms), when known |
+| TCP 443 | 40 | 100 × opened / attempts, at least two attempts |
+
+Coverage is the sum of available weights. Below 65, show missing score with coverage. Otherwise divide the weighted sum by coverage and round to one decimal. Ping alone reaches only 60. A flash run cannot earn a score. A missing score is distinct from zero.
+
+Example: 0% loss, 80 ms median, 5 ms jitter and two successful TCP attempts out of two yield 96.5 at full coverage. The same ping observations without TCP yield no score.
+
+## History and reports
+
+- comparable and compare_runs (513–536) join by target, resolved IP and round. Only matched measured records with an IP and no warnings receive after-minus-before deltas. Check stage, completion, case, device, network, configuration, target sets, route, local rules and verified source changes. Keep absent rows visible.
+- stability_summary and provider_summary (549–564) aggregate separately. Repeated rounds for one address are not additional unique targets.
+- Automatic reports contain results.csv and summary.json. export_run (609–623) adds raw.json, case-evidence.json, providers.csv, stability.csv, comparison.csv, a readme and optional report.xlsx. Redaction is best effort. Review free text and destination details before sharing.
+- The web CSV is a view export. It currently collapses IPv4 and Target into one display column and omits raw measurements, rounds, status and evidence. Keep the source report.
+- Browser timings include connection setup where applicable. Opaque responses hide HTTP status. Browser failures include policy blocks and timeouts. Never map Failure_pct to Loss_pct or derive an IP quality score from HTTP times.
