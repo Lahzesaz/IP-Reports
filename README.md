@@ -21,7 +21,7 @@ Pause finishes the outstanding sample. Stop excludes unfinished samples. Refresh
 
 ## Development
 
-From the repository root, run `.venv\Scripts\python.exe -m desktop.main --no-browser` to skip automatic browser launch. Restart the host after editing web assets. The Windows runtime uses the standard library only. See [desktop/requirements.txt](desktop/requirements.txt).
+From the repository root, run `.venv\Scripts\python.exe -m desktop.main --no-browser` to skip automatic browser launch. Restart the host after editing web assets. The Windows runtime uses the standard library only. See [requirements.txt](requirements.txt).
 
 Run `.venv\Scripts\python.exe -m unittest discover -s tests -v` for the Python host and loopback tests. Node.js is optional for browser code tests including `node tests/run.cjs`. The app itself does not require Node.js.
 
