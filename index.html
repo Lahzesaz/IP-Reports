@@ -73,6 +73,7 @@
             <small id="limit" data-text="limit"></small>
             <button id="configure" class="dark" data-text="configure"></button>
             <small id="planHint"></small>
+            <a class="guideLink" href="#testGuide" data-text="testGuide"></a>
           </div>
           <div id="visual"></div>
         </section>
@@ -117,6 +118,49 @@
         <p id="noRows" data-text="noRows"></p>
       </article>
       <p id="notice" role="status"></p>
+      <section id="testGuide" aria-labelledby="testGuideTitle">
+        <h2 id="testGuideTitle" data-text="testGuide"></h2>
+        <div class="guideCards">
+          <section class="guideCard">
+            <h3 data-text="windowsGuideTitle"></h3>
+            <p data-text="windowsGuideIntro"></p>
+            <ol>
+              <li data-text="windowsGuideDownload"></li>
+              <li data-text="windowsGuideLaunch"></li>
+              <li data-text="windowsGuideTargets"></li>
+              <li data-text="windowsGuideRun"></li>
+              <li data-text="windowsGuideReport"></li>
+            </ol>
+            <a
+              class="dark guideDownload"
+              href="https://github.com/Lahzesaz/IP-Reports/archive/refs/heads/main.zip"
+              data-text="windowsDownload"
+            ></a>
+            <p data-text="windowsGuideNote"></p>
+          </section>
+          <section class="guideCard">
+            <h3 data-text="web"></h3>
+            <p data-text="description"></p>
+            <ol>
+              <li data-text="webGuidePick"></li>
+              <li data-text="webGuideResult"></li>
+            </ol>
+            <form id="test">
+              <label for="destination" data-text="destination"></label>
+              <div class="choices">
+                <select id="destination" dir="ltr">
+                  <option value="all" data-text="all"></option>
+                  <option>Cloudflare</option>
+                  <option>Google</option>
+                  <option>GitHub</option>
+                </select>
+                <button class="dark" id="run" data-text="run"></button>
+              </div>
+              <small role="status" id="progress"></small>
+            </form>
+          </section>
+        </div>
+      </section>
       <section class="shortcuts">
         <button id="upload">
           <span class="symbol">↑</span
@@ -131,23 +175,6 @@
           ></span>
         </button>
       </section>
-      <details class="diagnostic">
-        <summary data-text="web"></summary>
-        <p data-text="description"></p>
-        <form id="test">
-          <label for="destination" data-text="destination"></label>
-          <div class="choices">
-            <select id="destination" dir="ltr">
-              <option value="all" data-text="all"></option>
-              <option>Cloudflare</option>
-              <option>Google</option>
-              <option>GitHub</option>
-            </select>
-            <button class="dark" id="run" data-text="run"></button>
-          </div>
-          <small role="status" id="progress"></small>
-        </form>
-      </details>
     </main>
 
     <datalist id="knownCases"></datalist>

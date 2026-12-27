@@ -22,7 +22,8 @@ function verifyLink(from, relative) {
 }
 
 const html = read("index.html");
-for (const [, ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+for (const [, attribute, ref] of html.matchAll(/(src|href)="([^"]+)"/g)) {
+  if (attribute === "href" && ref.startsWith("https://")) continue;
   if (ref.startsWith("#")) {
     assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
   } else {

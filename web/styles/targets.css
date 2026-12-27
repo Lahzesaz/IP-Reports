@@ -93,8 +93,7 @@ button:disabled {
 #notice:empty {
   display: none;
 }
-#issues,
-.diagnostic {
+#issues {
   margin-top: 15px;
 }
 summary {
@@ -106,10 +105,43 @@ summary {
   max-height: 160px;
   overflow: auto;
 }
-.diagnostic {
+.guideLink {
+  display: inline-block;
+  padding-inline: 0;
+  color: #2548b0;
+  text-decoration: underline;
+}
+#testGuide {
+  margin-block: 24px;
+  scroll-margin-top: 85px;
+}
+.guideCards {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.guideCard {
   background: #ffffffac;
   padding: 18px 24px;
   border-radius: 22px;
+  line-height: 1.65;
+}
+.guideCard h3 {
+  margin-top: 0;
+}
+.guideCard ol {
+  padding-inline-start: 1.5em;
+}
+.guideCard li + li {
+  margin-top: 8px;
+}
+.guideDownload {
+  display: inline-block;
+}
+@media (max-width: 760px) {
+  .guideCards {
+    grid-template-columns: 1fr;
+  }
 }
 #limit {
   display: block;
