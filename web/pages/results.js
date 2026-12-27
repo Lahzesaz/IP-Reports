@@ -7,9 +7,17 @@ function translateStatus(status) {
   }[status];
   return words[key] || status;
 }
+let sortDirection = 1;
 function render() {
+  updateSort();
+  const sortKey = get("sortResults").value;
+  get("sortDirection").textContent =
+    sortDirection === 1 ? words.ascending : words.descending;
+  get("statusFilter").setAttribute("aria-label", words.statusLabel);
+  const status = get("statusFilter").value;
   const query = get("search").value.trim().toLowerCase();
   filtered = records.filter((row) => {
+    if (status && row.Status !== status) return false;
     if (
       filter &&
       (!numeric(row[fields[3]]) ||
@@ -23,6 +31,10 @@ function render() {
       .toLowerCase()
       .includes(query);
   });
+  if (sortKey)
+    filtered.sort((a, b) => compareRows(a, b, sortKey, sortDirection));
+  get("noResults").hidden = filtered.length > 0;
+  showInsights();
   Array.from(get("filters").children).forEach((button, index) =>
     button.classList.toggle("active", index === filter),
   );
@@ -50,6 +62,12 @@ function render() {
   drawGlobe();
   get("metrics").replaceChildren(
     ...fields.map((key, i) => {
+      if (
+        key === "Score" &&
+        !filtered.some((row) => numeric(row.Score)) &&
+        filtered.some((row) => numeric(row.Ping_sent))
+      )
+        return replyRateCard(filtered);
       const numbers = filtered
         .map((row) => row[key])
         .filter(numeric)
@@ -64,7 +82,7 @@ function render() {
       const value = element("b", average);
       value.dir = "ltr";
       line.append(value);
-      const recent = numbers.slice(-12);
+      const recent = numbers.slice(0, 12);
       const highest = Math.max(1, ...recent);
       const points = recent.map((n, j) => [
         (j * 94) / Math.max(1, recent.length - 1) + 3,
@@ -105,7 +123,11 @@ function render() {
   );
   drawChart();
   const heading = element("tr", "");
-  const withRounds = records[0]?.Round !== undefined;
+  const withRounds = records.some(
+    (row) => row.Round !== undefined || row.Status !== undefined || row.IPv4,
+  );
+  const withCoverage =
+    !browserTest && records.some((row) => numeric(row.Coverage_pct));
   const headings = headers();
   if (withRounds)
     headings.push(
@@ -115,6 +137,8 @@ function render() {
       words.statusLabel,
       "IPv4",
     );
+  if (withCoverage) headings.push(words.coverage);
+  headings.splice(1, 0, words.details);
   heading.append(...headings.map((name) => element("th", name)));
   document.querySelector("#records thead").replaceChildren(heading);
   const body = document.querySelector("#records tbody");
@@ -132,7 +156,22 @@ function render() {
         row.IPv4,
       );
     }
+    if (withCoverage)
+      cells.push(
+        numeric(row.Coverage_pct)
+          ? format(Number(row.Coverage_pct)) + "%"
+          : "—",
+      );
     cells.forEach((value, i) => {
+      if (i === 1) {
+        const button = element("button", words.details);
+        button.setAttribute(
+          "aria-label",
+          words.details + " " + (row.Target || row.IPv4),
+        );
+        button.onclick = () => openRecord(row);
+        tr.insertCell().append(button);
+      }
       const cell = tr.insertCell();
       cell.textContent = value === "" ? "—" : (value ?? "—");
       cell.dir = i === 1 ? "ltr" : "auto";
@@ -168,7 +207,7 @@ function drawChart() {
     bar.tabIndex = 0;
     bar.style.height = Math.max(0.8, (Number(row[key]) * 25) / step) + "%";
     const tooltip =
-      (row.IPv4 || row.Target) +
+      (row.Target || row.IPv4) +
       " · " +
       format(Number(row[key])) +
       units[index];
@@ -190,6 +229,9 @@ function showReport(rows, web = false) {
   records = rows;
   filter = 0;
   get("search").value = "";
+  get("sortResults").value = "";
+  get("statusFilter").value = "";
+  sortDirection = 1;
   setLanguage();
   window.scrollTo(0, 0);
 }

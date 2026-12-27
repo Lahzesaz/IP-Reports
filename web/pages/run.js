@@ -295,8 +295,18 @@ function bindRun() {
     saveCheckpoint();
     get("execution").hidden = true;
   }
-  get("viewRun").onclick = () => {
+  get("viewRun").onclick = async () => {
     const rows = roundRows(currentRun);
+    const run = currentRun;
+    get("viewRun").disabled = true;
+    try {
+      await enrichMeasurements(rows, run.entries);
+    } catch {
+      alert(words.analysisError);
+    } finally {
+      get("viewRun").disabled = false;
+    }
+    if (currentRun !== run) return;
     leave();
     showReport(rows);
   };

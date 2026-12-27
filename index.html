@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="web/styles/targets.css" />
     <link rel="stylesheet" href="web/styles/plan.css" />
     <link rel="stylesheet" href="web/styles/run.css" />
+    <link rel="stylesheet" href="web/styles/insights.css" />
   </head>
   <body>
     <header>
@@ -415,11 +416,32 @@
           <small id="caption"></small>
         </article>
       </section>
+
+      <section id="insights">
+        <article>
+          <h2 data-text="responseTitle"></h2>
+          <div id="destinationCounts"></div>
+          <div id="responseBar" aria-hidden="true"></div>
+          <b id="measuredCount"></b><small data-text="responseHelp"></small>
+        </article>
+        <article>
+          <h2 data-text="distributionTitle"></h2>
+          <div id="distribution" dir="ltr"></div>
+        </article>
+      </section>
       <article id="records">
         <div class="row">
           <h2 data-text="records"></h2>
           <input id="search" type="search" />
         </div>
+        <div id="resultControls">
+          <select id="statusFilter"></select
+          ><label
+            ><span data-text="sortBy"></span
+            ><select id="sortResults"></select></label
+          ><button id="sortDirection" data-text="ascending"></button>
+        </div>
+        <p id="noResults" hidden data-text="empty"></p>
         <div class="scroll">
           <table>
             <thead></thead>
@@ -450,6 +472,16 @@
     <script src="web/pages/plan.js"></script>
     <script src="web/services/samples.js"></script>
     <script src="web/pages/run.js"></script>
+    <dialog id="recordDialog" aria-labelledby="detailTitle">
+      <div class="row">
+        <h2 dir="ltr" id="detailTitle"></h2>
+        <form method="dialog"><button data-text="closeDetail"></button></form>
+      </div>
+      <dl id="detailFields"></dl>
+      <p id="detailNote" data-text="missingScore"></p>
+    </dialog>
+    <script src="web/services/analysis.js"></script>
+    <script src="web/components/insights.js"></script>
     <script src="web/app.js"></script>
   </body>
 </html>

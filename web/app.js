@@ -91,6 +91,15 @@ get("language").onclick = () => {
 };
 get("measure").onchange = drawChart;
 get("search").oninput = render;
+get("statusFilter").onchange = render;
+get("sortResults").onchange = () => {
+  sortDirection = get("sortResults").value === "Score" ? -1 : 1;
+  render();
+};
+get("sortDirection").onclick = () => {
+  sortDirection *= -1;
+  render();
+};
 get("reset").onclick = get("home").onclick = showStart;
 get("upload").onclick = () => get("file").click();
 get("demo").onclick = () => showReport(sample);

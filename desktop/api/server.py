@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
 
 from desktop.api.assets import load_assets
+from desktop.engine.analysis import analyze
 from desktop.engine.ping import ping
 from desktop.engine.targets import validate_sample
 
@@ -57,7 +58,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def valid_session(self) -> bool:
         token = self.headers.get("X-Session", "")
         return (
-            self.path == "/sample"
+            self.path in ("/sample", "/analysis")
             and self.headers.get("Host") == self.server.host
             and self.headers.get("Origin") == self.server.origin
             and token.isascii()
@@ -72,8 +73,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if not length.isdecimal() or "Transfer-Encoding" in self.headers:
             self.send(400)
             return
-        if len(length) > 4 or int(length) > 1024:
+        limit = 512 * 1024 if self.path == "/analysis" else 1024
+        if len(length) > 6 or int(length) > limit:
             self.send(413)
+            return
+        if self.path == "/analysis":
+            try:
+                rows = json.loads(self.rfile.read(int(length)))
+                results = analyze(rows)
+            except (ValueError, TypeError, RecursionError):
+                self.send(400)
+            else:
+                self.send(200, json.dumps(results).encode(), "application/json")
             return
         if not self.server.measurement.acquire(blocking=False):
             self.send(409)

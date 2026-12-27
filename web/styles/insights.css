@@ -1,0 +1,150 @@
+#insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#destinationCounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 24px 0 15px;
+  gap: 8px;
+  font-size: 12px;
+}
+#destinationCounts b {
+  display: block;
+  font-size: 24px;
+  margin-top: 3px;
+}
+#responseBar {
+  display: flex;
+  height: 10px;
+  border-radius: 8px;
+  background: #e8eefc;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+#responseBar .replied {
+  background: #00b497;
+}
+#responseBar .silent {
+  background: #ff815b;
+}
+#responseBar .unknown {
+  background: #9daaca;
+}
+#destinationCounts div:not(:first-child):before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-inline-end: 5px;
+  background: #00b497;
+}
+#destinationCounts div:nth-child(3):before {
+  background: #ff815b;
+}
+#destinationCounts div:nth-child(4):before {
+  background: #9daaca;
+}
+#measuredCount {
+  font-size: 13px;
+}
+#insights article > small {
+  display: block;
+  line-height: 1.75;
+  margin-top: 5px;
+}
+#distribution {
+  margin-top: 16px;
+}
+#distribution div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 100px 1fr 40px;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+#distribution span,
+#distribution i {
+  display: block;
+  height: 10px;
+  border-radius: 14px;
+  background: #eff3ff;
+}
+#distribution i {
+  background: linear-gradient(95deg, #17cbd8, #3955ec);
+}
+#resultControls,
+#resultControls label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+#resultControls {
+  margin-top: 12px;
+}
+#resultControls select {
+  background: #eef3ff;
+  max-width: 100%;
+}
+#records td button {
+  font-size: 12px;
+  padding: 5px 12px;
+  color: #2948cc;
+  border: 0;
+  background: #eef3ff;
+}
+#recordDialog {
+  border: 0;
+  border-radius: 22px;
+  width: min(550px, 94vw);
+  padding: 24px;
+  color: #152653;
+  max-height: 85vh;
+}
+#recordDialog::backdrop {
+  background: #0b1b476e;
+}
+#recordDialog form {
+  margin: 0;
+}
+#detailTitle,
+#detailFields {
+  overflow-wrap: anywhere;
+}
+#detailFields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+#detailFields > * {
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid #e6ecfa;
+}
+#detailFields dd {
+  font-weight: 700;
+}
+#detailNote {
+  background: #eef3ff;
+  padding: 12px;
+  line-height: 1.75;
+  border-radius: 14px;
+}
+@media (max-width: 850px) {
+  #insights {
+    grid-template-columns: 1fr;
+  }
+  #destinationCounts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #resultControls select,
+  #resultControls button {
+    font-size: 12px;
+    padding: 9px;
+  }
+}

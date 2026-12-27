@@ -55,19 +55,25 @@ async function importReport(event) {
   const keys = web ? browserFields : reportFields;
   if (
     result.errors.length ||
-    (!rows.some((row) => keys.some((key) => numeric(row[key]))) &&
-      !rows.every(
-        (row) => row.Status === "SKIPPED" && row.Round && row.Ping_sent === "0",
-      ))
+    !rows.length ||
+    !rows.some((row) => row.Status || keys.some((key) => numeric(row[key])))
   )
     return alert(words.invalid);
+  if (!web) {
+    try {
+      await enrichMeasurements(rows);
+    } catch {
+      alert(words.analysisError);
+    }
+  }
   showReport(rows, web);
 }
 function exportReport() {
   const pingReport =
     !browserTest &&
-    records[0]?.Ping_sent !== undefined &&
-    records[0]?.Round !== undefined;
+    records.some(
+      (row) => row.Status || row.Round || row.IPv4 || numeric(row.Coverage_pct),
+    );
   const columns = [
     "Target",
     "IPv4",
@@ -79,6 +85,11 @@ function exportReport() {
     "Jitter_ms",
     "Loss_pct",
     "Score",
+    "Coverage_pct",
+    "P95_ms",
+    "TCP443",
+    "Reason",
+    "Local_errors",
     "Provider",
     "Country",
     "Case",

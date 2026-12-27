@@ -23,6 +23,10 @@ The root entry stays at the same path for local files and project hosting. Both 
 | [web/pages/run.js](../web/pages/run.js) | IP-04 progress, session checkpoint and controls |
 | [web/services/samples.js](../web/services/samples.js) | Per-target and per-round progress, checkpoint migration, statistics and missing replies |
 | [web/styles/run.css](../web/styles/run.css) | Run controls and status layout |
+| [desktop/engine/analysis.py](../desktop/engine/analysis.py) | IP-05 final round statistics and quality weights |
+| [web/services/analysis.js](../web/services/analysis.js) | Local analysis request, target aggregation and sorting |
+| [web/components/insights.js](../web/components/insights.js) | Response counts, latency histogram and record detail |
+| [web/styles/insights.css](../web/styles/insights.css) | Responsive insight cards, filters and detail dialog |
 | [web/pages/results.js](../web/pages/results.js) | Report state, cards, chart, filters and table |
 | [web/components/globe.js](../web/components/globe.js) | Canvas projection, animation, pointer and keyboard input |
 | [web/services/reports.js](../web/services/reports.js) | CSV validation, localized headers and export |
@@ -40,5 +44,5 @@ The root entry stays at the same path for local files and project hosting. Both 
 1. Locate the feature ID in the [product map](product-map.md). Update its status and file links when work moves.
 2. Keep screen behavior in pages, reusable UI in components and file or network operations in services. Add both language keys together. Keep the two screens on the shared theme.
 3. Keep local host code in desktop/. Keep runtime data, .tools/, personal catalogs, backups and raw exports outside the published files. The archive is a reference, never a deployment artifact.
-4. Run `.venv\Scripts\python.exe -m unittest discover -s tests` for the desktop. For the browser, run `node tests/structure.cjs`, `node tests/targets.cjs`, `node tests/plan.cjs` and `node tests/run.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
+4. Run `.venv\Scripts\python.exe -m unittest discover -s tests` for the desktop. For the browser, run `node tests/structure.cjs`, `node tests/targets.cjs`, `node tests/plan.cjs`, `node tests/run.cjs` and `node tests/analysis.cjs` from the root. Open index.html, switch languages, use the sample, filter, export, reimport and return home. Check keyboard navigation and a 360 px viewport. No external test is needed for this check.
 5. Review the file list and confirm the status table before publishing. No publishing workflow is configured yet.

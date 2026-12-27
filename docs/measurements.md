@@ -1,6 +1,6 @@
 # Measurement and report rules
 
-Reference behavior from core.py in the supplied archive. These are compatibility notes for the future port. The web prototype displays imported scores without recomputing them.
+Reference behavior from core.py in the supplied archive. The Python host calculates final local ping statistics and fills missing scores on MEASURED imports with neither score nor coverage supplied. Existing scores are retained. The static dashboard displays recorded values without a Python dependency.
 
 ## Intake and planning
 
@@ -31,5 +31,9 @@ Example: 0% loss, 80 ms median, 5 ms jitter and two successful TCP attempts out 
 - comparable and compare_runs (513–536) join by target, resolved IP and round. Only matched measured records with an IP and no warnings receive after-minus-before deltas. Check stage, completion, case, device, network, configuration, target sets, route, local rules and verified source changes. Keep absent rows visible.
 - stability_summary and provider_summary (549–564) aggregate separately. Repeated rounds for one address are not additional unique targets.
 - Automatic reports contain results.csv and summary.json. export_run (609–623) adds raw.json, case-evidence.json, providers.csv, stability.csv, comparison.csv, a readme and optional report.xlsx. Redaction is best effort. Review free text and destination details before sharing.
-- The web CSV is a view export. It currently collapses IPv4 and Target into one display column and omits raw measurements, rounds, status and evidence. Keep the source report.
+- Detailed CSV exports retain target, resolved IPv4, round, status, counts, P95 and score coverage. Raw samples and evidence are omitted. Keep the source report.
 - Browser timings include connection setup where applicable. Opaque responses hide HTTP status. Browser failures include policy blocks and timeouts. Never map Failure_pct to Loss_pct or derive an IP quality score from HTTP times.
+
+## Dashboard scope
+
+Counts follow current filters. A destination is a normalized target name or IPv4 fallback. One eligible reply in the displayed rounds takes priority over a timeout, which takes priority over unknown status. Missing, skipped, stopped and locally invalid measurements do not establish failure. Reply rate uses total valid replies divided by total packets sent. The latency histogram counts individual responding rows. The comparison chart shows the first twelve valid rows in current sort order. Missing values always sort last.
