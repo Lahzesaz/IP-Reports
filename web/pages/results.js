@@ -50,7 +50,7 @@ function render() {
     " " +
     words.rows;
   get("reset").textContent = words.home;
-  get("export").disabled = !filtered.length;
+  get("export").disabled = !records.length;
   const countries = new Set(
     filtered
       .map((row) => row.Country?.trim().toLowerCase())

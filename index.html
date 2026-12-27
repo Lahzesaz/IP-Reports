@@ -393,7 +393,7 @@
         <div class="actions">
           <button id="reportArchive" data-text="archive"></button
           ><button id="saveSnapshot" data-text="saveSnapshot"></button>
-          <input hidden type="file" id="file" accept=".csv" />
+          <input hidden type="file" id="file" accept=".csv,.json" />
           <button id="import">
             <svg viewBox="0 0 24 24">
               <path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6" /></svg
@@ -490,6 +490,7 @@
     <script src="web/components/globe.js"></script>
     <script src="web/services/http.js"></script>
     <script src="web/services/reports.js"></script>
+    <script src="web/services/report-exchange.js"></script>
     <script src="web/pages/start.js"></script>
     <script src="web/pages/results.js"></script>
     <script src="web/vendor/fflate.js"></script>
@@ -511,6 +512,20 @@
     <script src="web/services/analysis.js"></script>
     <script src="web/components/insights.js"></script>
 
+    <dialog id="exportDialog" class="management" aria-labelledby="exportTitle">
+      <div class="row">
+        <h2 id="exportTitle" data-text="export"></h2>
+        <button data-dismiss data-text="closeDetail"></button>
+      </div>
+      <section>
+        <button id="exportFull" data-text="exportFull"></button>
+        <p data-text="exportFullHelp"></p>
+        <button id="exportShared" data-text="exportShared"></button>
+        <p data-text="exportSharedHelp"></p>
+        <button id="exportCsv" data-text="exportCsv"></button>
+        <p data-text="exportCsvHelp"></p>
+      </section>
+    </dialog>
     <dialog id="saveDialog" aria-labelledby="saveTitle">
       <form id="snapshotForm">
         <h2 id="saveTitle" data-text="saveSnapshot"></h2>

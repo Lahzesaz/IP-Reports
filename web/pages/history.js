@@ -39,6 +39,7 @@ async function saveSnapshot(event) {
     web: browserTest,
     run,
     paused: savingPaused,
+    redacted: !savingPaused && reportContext.redacted,
     rows: savingPaused ? roundRows(run) : records,
   };
   get("saveNow").disabled = true;
@@ -100,7 +101,11 @@ async function removeSnapshot(entry) {
   try {
     await historyStore.remove(entry.id);
     if (reportContext.id === entry.id) {
-      reportContext = { run: entry.run, name: entry.name };
+      reportContext = {
+        run: entry.run,
+        name: entry.name,
+        redacted: entry.redacted,
+      };
       get("saveSnapshot").hidden = false;
       get("snapshotNote").hidden = true;
     }
@@ -154,7 +159,7 @@ function renderArchive() {
         reopen(entry),
       ),
     );
-    if (!entry.web)
+    if (!entry.web && !entry.redacted)
       actions.append(
         historyButton(words.reuseTargets, () => retryReport(entry)),
       );
@@ -178,7 +183,9 @@ async function openArchive() {
   try {
     archiveEntries = await historyStore.list();
     renderArchive();
-    const reports = archiveEntries.filter((entry) => !entry.paused);
+    const reports = archiveEntries.filter(
+      (entry) => !entry.paused && !entry.redacted,
+    );
     if (reports.length < 2) return;
     for (const id of ["leftReport", "rightReport"]) {
       get(id).replaceChildren(

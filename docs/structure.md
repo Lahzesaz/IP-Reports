@@ -32,6 +32,7 @@ The root entry stays at the same path for local files and project hosting. Both 
 | [web/pages/results.js](../web/pages/results.js) | Report state, cards, chart, filters and table |
 | [web/components/globe.js](../web/components/globe.js) | Canvas projection, animation, pointer and keyboard input |
 | [web/services/reports.js](../web/services/reports.js) | CSV validation, localized headers and export |
+| [web/services/report-exchange.js](../web/services/report-exchange.js) | Full report JSON and shareable metrics |
 | [web/services/http.js](../web/services/http.js) | Optional browser timing for fixed destinations |
 | [web/locales](../web/locales) | English and Persian labels, same keys in both files |
 | [web/styles/theme.css](../web/styles/theme.css) | Shared typography, colors, layout and responsive rules |

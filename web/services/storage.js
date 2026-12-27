@@ -150,68 +150,7 @@ function validBackup(data) {
     )
   )
     return false;
-  for (const item of data.reports) {
-    if (
-      typeof item.name !== "string" ||
-      !Number.isFinite(item.created) ||
-      !Array.isArray(item.rows)
-    )
-      return false;
-    if (
-      item.rows.some(
-        (row) =>
-          !row ||
-          typeof (row.Target || row.IPv4) !== "string" ||
-          Object.values(row).some(
-            (value) =>
-              value != null && !["string", "number"].includes(typeof value),
-          ),
-      )
-    )
-      return false;
-    if (item.paused && !item.run) return false;
-    if (item.run) {
-      const run = item.run;
-      if (
-        !Array.isArray(run.targets) ||
-        !run.targets.length ||
-        run.targets.length > 250 ||
-        run.targets.some(
-          (t) =>
-            canonicalTarget(t.target) !== t.target ||
-            (t.address && !publicIPv4(t.address)),
-        ) ||
-        !Array.isArray(run.entries) ||
-        !Object.hasOwn(profiles, run.profile) ||
-        run.perRound !== profiles[run.profile].ping ||
-        !Number.isInteger(run.rounds) ||
-        run.rounds < 1 ||
-        run.rounds > 12 ||
-        !Number.isInteger(run.timeout) ||
-        run.timeout < 300 ||
-        run.timeout > 5000 ||
-        !Number.isInteger(run.interval) ||
-        run.interval < 0 ||
-        run.interval > 3600 ||
-        (run.rounds > 1 && (run.targets.length > 30 || run.interval < 15)) ||
-        !Number.isInteger(run.cursor) ||
-        (item.paused && run.cursor === run.targets.length * run.rounds) ||
-        run.entries.length < run.cursor ||
-        run.entries.length > run.cursor + 1 ||
-        run.cursor < 0 ||
-        run.cursor > run.targets.length * run.rounds ||
-        run.entries.some(
-          (entry) =>
-            !Array.isArray(entry.samples) ||
-            entry.samples.length > run.perRound ||
-            entry.samples.some(
-              (ms) => ms !== null && (!Number.isFinite(ms) || ms < 0),
-            ),
-        )
-      )
-        return false;
-    }
-  }
+  if (data.reports.some((item) => !validReport(item))) return false;
   try {
     const rules = parseRules(data.rules.join("\n"));
     return (
@@ -221,6 +160,75 @@ function validBackup(data) {
   } catch {
     return false;
   }
+}
+
+function validReport(item) {
+  if (
+    typeof item.name !== "string" ||
+    !Number.isFinite(item.created) ||
+    !validReportRows(item.rows)
+  )
+    return false;
+  if (item.paused && !item.run) return false;
+  if (item.run) {
+    const run = item.run;
+    if (
+      !Array.isArray(run.targets) ||
+      !run.targets.length ||
+      run.targets.length > 250 ||
+      run.targets.some(
+        (t) =>
+          canonicalTarget(t.target) !== t.target ||
+          (t.address && !publicIPv4(t.address)),
+      ) ||
+      !Array.isArray(run.entries) ||
+      !Object.hasOwn(profiles, run.profile) ||
+      run.perRound !== profiles[run.profile].ping ||
+      !Number.isInteger(run.rounds) ||
+      run.rounds < 1 ||
+      run.rounds > 12 ||
+      !Number.isInteger(run.timeout) ||
+      run.timeout < 300 ||
+      run.timeout > 5000 ||
+      !Number.isInteger(run.interval) ||
+      run.interval < 0 ||
+      run.interval > 3600 ||
+      (run.rounds > 1 && (run.targets.length > 30 || run.interval < 15)) ||
+      !Number.isInteger(run.cursor) ||
+      (item.paused && run.cursor === run.targets.length * run.rounds) ||
+      run.entries.length < run.cursor ||
+      run.entries.length > run.cursor + 1 ||
+      run.cursor < 0 ||
+      run.cursor > run.targets.length * run.rounds ||
+      run.entries.some(
+        (entry) =>
+          !Array.isArray(entry.samples) ||
+          entry.samples.length > run.perRound ||
+          entry.samples.some(
+            (ms) => ms !== null && (!Number.isFinite(ms) || ms < 0),
+          ),
+      )
+    )
+      return false;
+  }
+  return true;
+}
+
+function validReportRows(rows) {
+  return (
+    Array.isArray(rows) &&
+    !rows.some(
+      (row) =>
+        !row ||
+        Array.isArray(row) ||
+        (row.Country != null && typeof row.Country !== "string") ||
+        typeof (row.Target || row.IPv4) !== "string" ||
+        Object.values(row).some(
+          (value) =>
+            value != null && !["string", "number"].includes(typeof value),
+        ),
+    )
+  );
 }
 
 async function replaceData(data) {

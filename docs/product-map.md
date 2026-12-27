@@ -17,7 +17,7 @@ Choose or import destinations → validate and review → configure authorized m
 | IP-07 | Provider and stability summaries, provider_summary and stability_summary | [Filtered summaries](../web/components/summaries.js) and CSV exports available in both views | Group by provider and by target plus resolved IP across rounds. Show sample counts and missing values. |
 | IP-08 | Cases, tab-cases, DB.evidence and export_case | [Cases](../web/pages/cases.js), linked reports, evidence and JSON export implemented | Associate baseline and follow-up runs, manual evidence, route observations and imported host health with a case. Never infer a pass from missing evidence. |
 | IP-09 | Settings, tab-settings, Studio.backup and DB.setting | [Settings](../web/pages/settings.js), local rules, JSON backup, restore and app data removal implemented | Show local storage location, backup and rules import. Keep user records local and provide explicit removal. |
-| IP-10 | Report exchange, Studio.upload and export_run | Partial. [CSV](../web/services/reports.js) reads result CSV and exports displayed columns | Preserve raw details separately, support redacted export and document omissions. |
+| IP-10 | Report exchange, Studio.upload and export_run | [CSV](../web/services/reports.js) and [report JSON](../web/services/report-exchange.js) import and export implemented | Preserve available raw samples in full JSON. Share filtered metrics with per-file destination labels. |
 | WEB-01 | Supplemental browser diagnostic | [HTTP](../web/services/http.js) and [start](../web/pages/start.js) | Four requests per selected destination. Report latency and failures independently of IP scoring. |
 
 ## Delivery order

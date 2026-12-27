@@ -108,7 +108,19 @@ get("destination").onchange = setLanguage;
 
 get("import").onclick = () => get("file").click();
 get("file").onchange = importReport;
-get("export").onclick = exportReport;
+get("export").onclick = () => {
+  get("exportCsv").disabled = !filtered.length;
+  get("exportShared").disabled = !filtered.length;
+  get("exportDialog").showModal();
+};
+get("exportCsv").onclick = exportReportCsv;
+get("exportFull").onclick = () =>
+  downloadJson(
+    "ip-report-full",
+    fullReport(records, browserTest, reportContext),
+  );
+get("exportShared").onclick = () =>
+  downloadJson("ip-report-shared", sharedReport(filtered, browserTest));
 function updateNavigation() {
   document
     .querySelectorAll("nav a")

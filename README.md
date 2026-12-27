@@ -17,7 +17,7 @@ With Python 3.11+ installed on Windows, run [Start-Windows.cmd](Start-Windows.cm
 
 Enter authorized public IPv4 addresses or hostnames, configure the plan and switch to Ping only. Confirm direct testing and permission. Start local ping explicitly. DNS uses the first resolved public IPv4 or rejects a nonpublic answer. Requests are sequential. Each round covers the entire list before the interval begins. Other checks remain draft-only. Latency uses Windows reply time. The Python engine calls the Windows ICMP API directly. Timeouts count toward loss. Local failures pause the run. Retry or skip that destination for this round. Skipped samples are excluded from loss.
 
-Pause finishes the outstanding sample. Stop excludes unfinished samples. Refreshing the same tab restores a checkpoint for manual resume when session storage is available. Viewing results or returning to input removes the checkpoint. Export CSV before leaving results. Files include destination and case details. Review them before sharing.
+Pause finishes the outstanding sample. Stop excludes unfinished samples. Refreshing the same tab restores a checkpoint for manual resume when session storage is available. Viewing results or returning to input removes the checkpoint. Export a full JSON report before leaving results to retain raw Ping samples.
 
 ## Development
 
@@ -36,3 +36,13 @@ Save a Baseline and then an After change run with matching settings. Select both
 Create a case for a target, link saved reports and record observations or host health JSON. Matching case names link automatically. Case exports include evidence and linked reports.
 
 Settings controls language, network, profile and timeout defaults. Import a local list of IPv4 addresses or CIDR prefixes, one per line, to display membership in results. A JSON backup includes saved reports, cases, catalog, preferences and rules. Restoring replaces the current site's saved data. Keep backups private.
+
+## Report exchange
+
+Use Open report to review a CSV or an IP Reports report JSON locally. The export menu offers three formats.
+
+- Full JSON keeps every row and the original run context, including raw Ping samples if the source contains them. Keep this file private.
+- Shareable JSON keeps numeric metrics and known result statuses for the filtered rows. It substitutes destination labels within the file and omits original addresses, provider, location, case and network names, notes, timestamps and raw samples. Labels can refer to different destinations in each export.
+- CSV keeps selected columns from the filtered rows, including original destination details. Use it for spreadsheets.
+
+A report JSON contains one report. Use Settings for a backup of all stored app data.

@@ -29,6 +29,19 @@ async function importReport(event) {
   if (!file) return;
   event.target.value = "";
 
+  let content;
+  try {
+    content = await file.text();
+    if (/\.json$/i.test(file.name)) {
+      const report = readReportJson(content);
+      showReport(report.rows, report.web, report);
+      return;
+    }
+  } catch {
+    alert(words.invalid);
+    return;
+  }
+
   const aliases = new Map();
   for (const labels of [...Object.values(translations)]) {
     for (const web of [false, true]) {
@@ -44,14 +57,14 @@ async function importReport(event) {
       );
     }
   }
-  const result = Papa.parse(await file.text(), {
+  const result = Papa.parse(content, {
     transformHeader: (heading) => aliases.get(heading) || heading,
     header: true,
     skipEmptyLines: "greedy",
     delimiter: ",",
   });
   const rows = result.data.filter((row) => row.IPv4 || row.Target);
-  const web = result.meta.fields.includes("Failure_pct");
+  const web = result.meta.fields?.includes("Failure_pct");
   const keys = web ? browserFields : reportFields;
   if (
     result.errors.length ||
@@ -68,7 +81,7 @@ async function importReport(event) {
   }
   showReport(rows, web, { name: file.name });
 }
-function exportReport() {
+function exportReportCsv() {
   const pingReport =
     !browserTest &&
     records.some(

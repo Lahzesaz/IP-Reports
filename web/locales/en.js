@@ -3,8 +3,17 @@ const enLabels = {
   overview: "Overview",
   network: "Analytics",
   records: "IP records",
-  load: "Import CSV",
+  load: "Import report",
   export: "Export",
+  exportFull: "Full report · JSON",
+  exportFullHelp:
+    "Includes all rows, original identifiers and raw samples when available. Keep this file private.",
+  exportShared: "Shareable report · JSON",
+  exportSharedHelp:
+    "Includes metrics for the filtered rows and replaces destinations with labels unique to this file. Omits network, case, location, notes and raw samples.",
+  exportCsv: "Filtered rows · CSV",
+  exportCsvHelp:
+    "Includes original destination details and selected columns from the filtered rows.",
   map: "Network footprint",
   drag: "Drag to rotate · Approximate country centers",
   pause: "Pause rotation",
@@ -23,7 +32,7 @@ const enLabels = {
   rows: "records",
   mapped: "countries mapped",
   search: "Search IP, country, provider",
-  invalid: "Select a results.csv with a target and numeric measurements.",
+  invalid: "Select a results CSV or an IP Reports report JSON.",
   empty: "No matching measurements",
   caption: "First 12 valid rows in table order · Numbers match the table",
   confidence: "Reported values only",
@@ -38,7 +47,7 @@ const enLabels = {
   run: "Start test",
   demo: "Explore dashboard",
   demoInfo: "Preview charts using sample records",
-  uploadInfo: "Analyze a results.csv file locally",
+  uploadInfo: "Open a report CSV or JSON locally",
   running: "Testing",
   web: "Browser test · fixed destinations",
   httpMetrics: [
