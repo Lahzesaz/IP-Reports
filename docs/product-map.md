@@ -22,7 +22,7 @@ Choose or import destinations → validate and review → configure authorized m
 
 ## Delivery order
 
-1. IP-01 and IP-02 provide primary intake. The home page guide explains both the built-in browser timing test and Windows Ping, with a link to download the project ZIP. Catalog data stays in browser localStorage. Hostnames receive syntax validation only.
+1. IP-01 and IP-02 provide primary intake. Above the destination input, users can open the browser test or the Windows Ping guide with a project ZIP download. The online planner also opens the Windows guide. Catalog data stays in browser localStorage. Hostnames receive syntax validation only.
 2. IP-03 prepares a text draft. IP-04 runs a multi-target Windows Ping plan with pause, stop, and manual recovery after refresh. No automatic external checks.
 3. IP-05, IP-07 and IP-10 preserve result detail and reporting. Verify against synthetic rows based on the [measurement rules](measurements.md).
 4. IP-06, IP-08 and IP-09 cover persistence, comparisons, cases and backup. Review package contents before publication.

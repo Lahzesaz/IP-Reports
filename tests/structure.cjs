@@ -27,8 +27,9 @@ for (const [, attribute, ref] of html.matchAll(/(src|href)="([^"]+)"/g)) {
   if (ref.startsWith("#")) {
     assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
   } else {
-    verifyLink("index.html", ref);
-    if (ref.endsWith(".js")) new vm.Script(read(ref), { filename: ref });
+    const file = ref.split("?")[0];
+    verifyLink("index.html", file);
+    if (file.endsWith(".js")) new vm.Script(read(file), { filename: file });
   }
 }
 const theme = "web/styles/theme.css";

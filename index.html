@@ -6,7 +6,7 @@
     <title>IP Reports</title>
     <link rel="icon" href="web/assets/brand/logo.svg" />
     <link rel="stylesheet" href="web/styles/theme.css" />
-    <link rel="stylesheet" href="web/styles/targets.css" />
+    <link rel="stylesheet" href="web/styles/targets.css?v=guide2" />
     <link rel="stylesheet" href="web/styles/plan.css" />
     <link rel="stylesheet" href="web/styles/run.css" />
     <link rel="stylesheet" href="web/styles/insights.css" />
@@ -44,6 +44,13 @@
             <span class="badge" data-text="badge"></span>
             <h1 data-text="headline"></h1>
 
+            <div class="testOptions" role="group" aria-labelledby="guideHeading">
+              <b id="guideHeading" data-text="testGuide"></b>
+              <div>
+                <button class="dark" aria-haspopup="dialog" aria-controls="testGuide" data-text="pingGuideButton"></button>
+                <button aria-haspopup="dialog" aria-controls="webGuide" data-text="browserGuideButton"></button>
+              </div>
+            </div>
             <p data-text="instructions"></p>
             <label for="targets" data-text="targetLabel"></label>
             <textarea
@@ -73,7 +80,6 @@
             <small id="limit" data-text="limit"></small>
             <button id="configure" class="dark" data-text="configure"></button>
             <small id="planHint"></small>
-            <a class="guideLink" href="#testGuide" data-text="testGuide"></a>
           </div>
           <div id="visual"></div>
         </section>
@@ -118,49 +124,30 @@
         <p id="noRows" data-text="noRows"></p>
       </article>
       <p id="notice" role="status"></p>
-      <section id="testGuide" aria-labelledby="testGuideTitle">
-        <h2 id="testGuideTitle" data-text="testGuide"></h2>
-        <div class="guideCards">
-          <section class="guideCard">
-            <h3 data-text="windowsGuideTitle"></h3>
-            <p data-text="windowsGuideIntro"></p>
-            <ol>
-              <li data-text="windowsGuideDownload"></li>
-              <li data-text="windowsGuideLaunch"></li>
-              <li data-text="windowsGuideTargets"></li>
-              <li data-text="windowsGuideRun"></li>
-              <li data-text="windowsGuideReport"></li>
-            </ol>
-            <a
-              class="dark guideDownload"
-              href="https://github.com/Lahzesaz/IP-Reports/archive/refs/heads/main.zip"
-              data-text="windowsDownload"
-            ></a>
-            <p data-text="windowsGuideNote"></p>
-          </section>
-          <section class="guideCard">
-            <h3 data-text="web"></h3>
-            <p data-text="description"></p>
-            <ol>
-              <li data-text="webGuidePick"></li>
-              <li data-text="webGuideResult"></li>
-            </ol>
-            <form id="test">
-              <label for="destination" data-text="destination"></label>
-              <div class="choices">
-                <select id="destination" dir="ltr">
-                  <option value="all" data-text="all"></option>
-                  <option>Cloudflare</option>
-                  <option>Google</option>
-                  <option>GitHub</option>
-                </select>
-                <button class="dark" id="run" data-text="run"></button>
-              </div>
-              <small role="status" id="progress"></small>
-            </form>
-          </section>
+      <dialog class="testHelp" id="webGuide" aria-labelledby="webGuideTitle">
+        <div class="row">
+          <h2 id="webGuideTitle" data-text="web"></h2>
+          <button data-dismiss data-text="closeDetail"></button>
         </div>
-      </section>
+        <p data-text="description"></p>
+        <ol>
+          <li data-text="webGuidePick"></li>
+          <li data-text="webGuideResult"></li>
+        </ol>
+        <form id="test">
+          <label for="destination" data-text="destination"></label>
+          <div class="choices">
+            <select id="destination" dir="ltr">
+              <option value="all" data-text="all"></option>
+              <option>Cloudflare</option>
+              <option>Google</option>
+              <option>GitHub</option>
+            </select>
+            <button class="dark" id="run" data-text="run"></button>
+          </div>
+          <small role="status" id="progress"></small>
+        </form>
+      </dialog>
       <section class="shortcuts">
         <button id="upload">
           <span class="symbol">↑</span
@@ -176,6 +163,27 @@
         </button>
       </section>
     </main>
+
+    <dialog class="testHelp" id="testGuide" aria-labelledby="testGuideTitle">
+      <div class="row">
+        <h2 id="testGuideTitle" data-text="windowsGuideTitle"></h2>
+        <button data-dismiss data-text="closeDetail"></button>
+      </div>
+      <p data-text="windowsGuideIntro"></p>
+      <a
+        class="dark guideDownload"
+        href="https://github.com/Lahzesaz/IP-Reports/archive/refs/heads/main.zip"
+        data-text="windowsDownload"
+      ></a>
+      <ol>
+        <li data-text="windowsGuideDownload"></li>
+        <li data-text="windowsGuideLaunch"></li>
+        <li data-text="windowsGuideTargets"></li>
+        <li data-text="windowsGuideRun"></li>
+        <li data-text="windowsGuideReport"></li>
+      </ol>
+      <p data-text="windowsGuideNote"></p>
+    </dialog>
 
     <datalist id="knownCases"></datalist>
     <main id="planner" hidden>
@@ -352,6 +360,7 @@
               ></span
             ></label>
           </div>
+          <button type="button" id="planGuide" class="dark" aria-haspopup="dialog" aria-controls="testGuide" data-text="pingGuideButton"></button>
           <div id="planStatus" role="status"></div>
           <button
             class="dark"
@@ -512,8 +521,8 @@
     <script src="web/vendor/papaparse.min.js"></script>
     <script src="web/data/earth.js"></script>
     <script src="web/data/sample.js"></script>
-    <script src="web/locales/en.js"></script>
-    <script src="web/locales/fa.js"></script>
+    <script src="web/locales/en.js?v=guide2"></script>
+    <script src="web/locales/fa.js?v=guide2"></script>
     <script src="web/components/globe.js"></script>
     <script src="web/services/http.js"></script>
     <script src="web/services/reports.js"></script>
@@ -780,6 +789,6 @@
     <script src="web/services/storage.js"></script>
     <script src="web/pages/cases.js"></script>
     <script src="web/pages/settings.js"></script>
-    <script src="web/app.js"></script>
+    <script src="web/app.js?v=guide2"></script>
   </body>
 </html>

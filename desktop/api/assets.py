@@ -21,7 +21,8 @@ def load_assets(token: str) -> dict[str, tuple[str, bytes]]:
     paths = set(re.findall(r'(?:src|href)="(web/[^"]+)"', html))
     paths.update(["web/assets/fonts/manrope.woff2", "web/assets/fonts/vazirmatn.woff2"])
     for name in paths:
-        path = (ROOT / name).resolve()
+        # Keep the version in the URL but omit it from the filesystem path.
+        path = (ROOT / name.partition("?")[0]).resolve()
         if not path.is_relative_to(ROOT / "web"):
             raise ValueError("Unexpected asset path")
         assets["/" + name] = (CONTENT_TYPES[path.suffix], path.read_bytes())

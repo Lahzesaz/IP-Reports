@@ -103,7 +103,14 @@ get("sortDirection").onclick = () => {
 get("reset").onclick = get("home").onclick = showStart;
 get("upload").onclick = () => get("file").click();
 get("demo").onclick = () => showReport(sample);
-get("test").onsubmit = runTest;
+for (const button of document.querySelectorAll('button[aria-haspopup="dialog"]')) {
+  button.onclick = () => get(button.getAttribute("aria-controls")).showModal();
+}
+get("planGuide").hidden = Boolean(localSession);
+get("test").onsubmit = async (event) => {
+  await runTest(event);
+  get("webGuide").close();
+};
 get("destination").onchange = setLanguage;
 
 get("import").onclick = () => get("file").click();
